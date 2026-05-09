@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Model weights & checkpoints (too large for GitHub)
+trocr_fftca_finetuned_hindi/
+*.safetensors
+*.pt
+
+# Dataset crops (too large)
+trocr_data/crops/
+
+# Archives
+*.zip
+
+# IDE
+.vscode/
+.idea/
