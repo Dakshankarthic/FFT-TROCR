@@ -17,3 +17,15 @@ trocr_data/crops/
 # IDE
 .vscode/
 .idea/
+
+__pycache__/
+*.pyc
+dance_trocr_finetuned/
+dataset/
+yolo_dataset/
+*.msi
+*.zip
+DANCE_TrOCR_Paper_Draft.docx
+DANCE_TrOCR_Paper_Draft_v2.docx
+DANCE_TrOCR_Paper_Draft_v3.docx
+Scanned_*.jpg
