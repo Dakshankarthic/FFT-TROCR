@@ -19,8 +19,26 @@ def main():
         print("Please download the 'dance_trocr_finetuned.zip' from Kaggle and extract it so the 'final' folder is inside 'dance_trocr_finetuned' in this directory.")
         return
 
-    print("\n1. Loading DANCE-TrOCR model into memory...")
-    processor = TrOCRProcessor.from_pretrained(MODEL_DIR)
+    print("\n1. Loading base processor and rebuilding tokenizer...")
+    processor = TrOCRProcessor.from_pretrained("microsoft/trocr-large-handwritten")
+    
+    # Rebuild vocabulary to match training exactly
+    df_all = pd.read_csv(CSV_PATH)
+    df_all = df_all.dropna(subset=['text'])
+    df_all['text'] = df_all['text'].astype(str)
+    df_all = df_all[df_all['text'].str.strip() != '']
+    
+    unique_chars = set()
+    for text in df_all['text'].tolist():
+        for char in text:
+            unique_chars.add(char)
+            
+    new_tokens = sorted(list(unique_chars))
+    processor.tokenizer.add_tokens(new_tokens)
+    
+    print(f"   Rebuilt tokenizer vocab size: {len(processor.tokenizer)}")
+    
+    print("   Loading fine-tuned model weights...")
     model = VisionEncoderDecoderModel.from_pretrained(MODEL_DIR)
     
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")

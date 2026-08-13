@@ -1,0 +1,2662 @@
+{
+  "Scanned_20260321-2157(1).jpg": [
+    {
+      "box_id": 1,
+      "x": 618,
+      "y": 319,
+      "width": 360,
+      "height": 64,
+      "confidence": 0.207,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1339,
+      "y": 541,
+      "width": 626,
+      "height": 107,
+      "confidence": 0.97,
+      "text": "द योगेश्वरी"
+    },
+    {
+      "box_id": 3,
+      "x": 1340,
+      "y": 644,
+      "width": 629,
+      "height": 89,
+      "confidence": 0.948,
+      "text": "85218021716"
+    },
+    {
+      "box_id": 4,
+      "x": 1339,
+      "y": 749,
+      "width": 650,
+      "height": 111,
+      "confidence": 0.923,
+      "text": "ZT - २"
+    },
+    {
+      "box_id": 5,
+      "x": 1340,
+      "y": 841,
+      "width": 623,
+      "height": 81,
+      "confidence": 0.927,
+      "text": "D४ २०0"
+    },
+    {
+      "box_id": 6,
+      "x": 1339,
+      "y": 918,
+      "width": 650,
+      "height": 72,
+      "confidence": 0.774,
+      "text": "D+ve"
+    },
+    {
+      "box_id": 7,
+      "x": 1339,
+      "y": 993,
+      "width": 650,
+      "height": 77,
+      "confidence": 0.844,
+      "text": "पहिला"
+    },
+    {
+      "box_id": 8,
+      "x": 1339,
+      "y": 1071,
+      "width": 638,
+      "height": 85,
+      "confidence": 0.9,
+      "text": "४8 2 L ८० ९९ ३२ LDO ZXbulox 9mo Um"
+    },
+    {
+      "box_id": 9,
+      "x": 1337,
+      "y": 1156,
+      "width": 635,
+      "height": 85,
+      "confidence": 0.944,
+      "text": "३२  3म्टर स्ीठ २७म ७४४"
+    },
+    {
+      "box_id": 10,
+      "x": 1331,
+      "y": 1266,
+      "width": 641,
+      "height": 124,
+      "confidence": 0.669,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1316,
+      "y": 1544,
+      "width": 696,
+      "height": 124,
+      "confidence": 0.965,
+      "text": "सरा"
+    },
+    {
+      "box_id": 12,
+      "x": 1313,
+      "y": 1658,
+      "width": 696,
+      "height": 94,
+      "confidence": 0.965,
+      "text": "0र४28| 4292"
+    },
+    {
+      "box_id": 13,
+      "x": 1307,
+      "y": 1748,
+      "width": 696,
+      "height": 94,
+      "confidence": 0.893,
+      "text": "िस्नd , २Iज न्ज्न"
+    },
+    {
+      "box_id": 14,
+      "x": 1307,
+      "y": 1840,
+      "width": 690,
+      "height": 89,
+      "confidence": 0.96,
+      "text": "टmल"
+    },
+    {
+      "box_id": 15,
+      "x": 1315,
+      "y": 1927,
+      "width": 693,
+      "height": 94,
+      "confidence": 0.887,
+      "text": ""
+    },
+    {
+      "box_id": 16,
+      "x": 1439,
+      "y": 2024,
+      "width": 414,
+      "height": 47,
+      "confidence": 0.415,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 540,
+      "y": 2217,
+      "width": 493,
+      "height": 141,
+      "confidence": 0.584,
+      "text": "योोे"
+    },
+    {
+      "box_id": 18,
+      "x": 590,
+      "y": 2215,
+      "width": 163,
+      "height": 137,
+      "confidence": 0.266,
+      "text": "२"
+    },
+    {
+      "box_id": 19,
+      "x": 1408,
+      "y": 2223,
+      "width": 366,
+      "height": 128,
+      "confidence": 0.562,
+      "text": "ठा"
+    }
+  ],
+  "Scanned_20260321-2157(2).jpg": [
+    {
+      "box_id": 1,
+      "x": 597,
+      "y": 354,
+      "width": 378,
+      "height": 46,
+      "confidence": 0.248,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1451,
+      "y": 559,
+      "width": 704,
+      "height": 130,
+      "confidence": 0.899,
+      "text": "तर्षाः ="
+    },
+    {
+      "box_id": 3,
+      "x": 1451,
+      "y": 666,
+      "width": 704,
+      "height": 93,
+      "confidence": 0.957,
+      "text": "८६ 9 1 ३० | २९ १"
+    },
+    {
+      "box_id": 4,
+      "x": 1455,
+      "y": 780,
+      "width": 698,
+      "height": 125,
+      "confidence": 0.974,
+      "text": "FEE -"
+    },
+    {
+      "box_id": 5,
+      "x": 1450,
+      "y": 880,
+      "width": 714,
+      "height": 83,
+      "confidence": 0.874,
+      "text": "3 ०१ २०० 6"
+    },
+    {
+      "box_id": 6,
+      "x": 1451,
+      "y": 962,
+      "width": 711,
+      "height": 79,
+      "confidence": 0.724,
+      "text": "+vQ"
+    },
+    {
+      "box_id": 7,
+      "x": 1432,
+      "y": 1037,
+      "width": 639,
+      "height": 79,
+      "confidence": 0.624,
+      "text": "माहला"
+    },
+    {
+      "box_id": 8,
+      "x": 1463,
+      "y": 1134,
+      "width": 694,
+      "height": 97,
+      "confidence": 0.947,
+      "text": "6382)47233/ YavXo @ Omail Cor"
+    },
+    {
+      "box_id": 9,
+      "x": 1458,
+      "y": 1225,
+      "width": 711,
+      "height": 93,
+      "confidence": 0.928,
+      "text": "३३, अवतर श्टाठ राण"
+    },
+    {
+      "box_id": 10,
+      "x": 1468,
+      "y": 1344,
+      "width": 698,
+      "height": 135,
+      "confidence": 0.502,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1448,
+      "y": 1647,
+      "width": 763,
+      "height": 135,
+      "confidence": 0.915,
+      "text": "१स्कर - स"
+    },
+    {
+      "box_id": 12,
+      "x": 1455,
+      "y": 1771,
+      "width": 776,
+      "height": 102,
+      "confidence": 0.957,
+      "text": "७५५ 3७ २ 4 २३ |"
+    },
+    {
+      "box_id": 13,
+      "x": 1453,
+      "y": 1871,
+      "width": 766,
+      "height": 107,
+      "confidence": 0.989,
+      "text": "बिस्नेस पलत२"
+    },
+    {
+      "box_id": 14,
+      "x": 1456,
+      "y": 1969,
+      "width": 766,
+      "height": 97,
+      "confidence": 0.889,
+      "text": "C m"
+    },
+    {
+      "box_id": 15,
+      "x": 1456,
+      "y": 2064,
+      "width": 779,
+      "height": 93,
+      "confidence": 0.928,
+      "text": "१पता"
+    },
+    {
+      "box_id": 16,
+      "x": 1572,
+      "y": 2162,
+      "width": 548,
+      "height": 65,
+      "confidence": 0.402,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 518,
+      "y": 2400,
+      "width": 319,
+      "height": 130,
+      "confidence": 0.581,
+      "text": "बपा"
+    },
+    {
+      "box_id": 18,
+      "x": 1590,
+      "y": 2395,
+      "width": 531,
+      "height": 130,
+      "confidence": 0.786,
+      "text": "भर्क२ स"
+    },
+    {
+      "box_id": 19,
+      "x": 55,
+      "y": 2929,
+      "width": 110,
+      "height": 97,
+      "confidence": 0.173,
+      "text": ""
+    }
+  ],
+  "Scanned_20260321-2157.jpg": [
+    {
+      "box_id": 1,
+      "x": 420,
+      "y": 329,
+      "width": 324,
+      "height": 45,
+      "confidence": 0.148,
+      "text": "Daie"
+    },
+    {
+      "box_id": 2,
+      "x": 554,
+      "y": 340,
+      "width": 336,
+      "height": 38,
+      "confidence": 0.236,
+      "text": ""
+    },
+    {
+      "box_id": 3,
+      "x": 1245,
+      "y": 528,
+      "width": 574,
+      "height": 99,
+      "confidence": 0.952,
+      "text": "विहान : ए"
+    },
+    {
+      "box_id": 4,
+      "x": 1242,
+      "y": 618,
+      "width": 568,
+      "height": 72,
+      "confidence": 0.982,
+      "text": "११३ 4l4 २५ ३३ !8"
+    },
+    {
+      "box_id": 5,
+      "x": 1239,
+      "y": 708,
+      "width": 568,
+      "height": 99,
+      "confidence": 0.965,
+      "text": "EcE - _"
+    },
+    {
+      "box_id": 6,
+      "x": 1222,
+      "y": 798,
+      "width": 546,
+      "height": 65,
+      "confidence": 0.806,
+      "text": "09 0९ 007"
+    },
+    {
+      "box_id": 7,
+      "x": 1208,
+      "y": 859,
+      "width": 546,
+      "height": 65,
+      "confidence": 0.793,
+      "text": "A+V९ ."
+    },
+    {
+      "box_id": 8,
+      "x": 1234,
+      "y": 926,
+      "width": 579,
+      "height": 68,
+      "confidence": 0.822,
+      "text": ""
+    },
+    {
+      "box_id": 9,
+      "x": 1231,
+      "y": 997,
+      "width": 579,
+      "height": 80,
+      "confidence": 0.941,
+      "text": "१७) १२ 8 ४ 3 ३ 7 दbomD Damoil :cnm"
+    },
+    {
+      "box_id": 10,
+      "x": 1229,
+      "y": 1074,
+      "width": 577,
+      "height": 72,
+      "confidence": 0.925,
+      "text": "३५   पटना"
+    },
+    {
+      "box_id": 11,
+      "x": 1228,
+      "y": 1169,
+      "width": 579,
+      "height": 111,
+      "confidence": 0.845,
+      "text": ""
+    },
+    {
+      "box_id": 12,
+      "x": 1194,
+      "y": 1413,
+      "width": 613,
+      "height": 114,
+      "confidence": 0.924,
+      "text": "१हीम . ए"
+    },
+    {
+      "box_id": 13,
+      "x": 1190,
+      "y": 1508,
+      "width": 610,
+      "height": 76,
+      "confidence": 0.892,
+      "text": "११ 4३१५ ११ २ 7"
+    },
+    {
+      "box_id": 14,
+      "x": 1187,
+      "y": 1591,
+      "width": 610,
+      "height": 80,
+      "confidence": 0.942,
+      "text": "अ ६मापक / पटग"
+    },
+    {
+      "box_id": 15,
+      "x": 1185,
+      "y": 1663,
+      "width": 610,
+      "height": 72,
+      "confidence": 0.963,
+      "text": "पटना"
+    },
+    {
+      "box_id": 16,
+      "x": 1185,
+      "y": 1738,
+      "width": 616,
+      "height": 76,
+      "confidence": 0.84,
+      "text": "वपता"
+    },
+    {
+      "box_id": 17,
+      "x": 1283,
+      "y": 1821,
+      "width": 431,
+      "height": 65,
+      "confidence": 0.656,
+      "text": "Tb x PJ DI२ 5"
+    },
+    {
+      "box_id": 18,
+      "x": 413,
+      "y": 1989,
+      "width": 277,
+      "height": 111,
+      "confidence": 0.619,
+      "text": "ए ठक्ात"
+    },
+    {
+      "box_id": 19,
+      "x": 1165,
+      "y": 1995,
+      "width": 207,
+      "height": 99,
+      "confidence": 0.674,
+      "text": "काम"
+    },
+    {
+      "box_id": 20,
+      "x": 1262,
+      "y": 1995,
+      "width": 182,
+      "height": 99,
+      "confidence": 0.331,
+      "text": "ीम - ए"
+    }
+  ],
+  "Scanned_20260321-2158(1).jpg": [
+    {
+      "box_id": 1,
+      "x": 598,
+      "y": 369,
+      "width": 403,
+      "height": 52,
+      "confidence": 0.151,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1486,
+      "y": 588,
+      "width": 722,
+      "height": 119,
+      "confidence": 0.95,
+      "text": "ठिमत्त ख"
+    },
+    {
+      "box_id": 3,
+      "x": 1483,
+      "y": 702,
+      "width": 728,
+      "height": 109,
+      "confidence": 0.975,
+      "text": "९१ २० भ४ 8 २७| @ l"
+    },
+    {
+      "box_id": 4,
+      "x": 1481,
+      "y": 819,
+      "width": 725,
+      "height": 123,
+      "confidence": 0.984,
+      "text": "FCE 7"
+    },
+    {
+      "box_id": 5,
+      "x": 1483,
+      "y": 923,
+      "width": 722,
+      "height": 85,
+      "confidence": 0.931,
+      "text": "d^ 0 ._600+"
+    },
+    {
+      "box_id": 6,
+      "x": 1481,
+      "y": 1009,
+      "width": 718,
+      "height": 85,
+      "confidence": 0.935,
+      "text": "8+ve"
+    },
+    {
+      "box_id": 7,
+      "x": 1486,
+      "y": 1088,
+      "width": 735,
+      "height": 80,
+      "confidence": 0.851,
+      "text": "लडका"
+    },
+    {
+      "box_id": 8,
+      "x": 1483,
+      "y": 1178,
+      "width": 722,
+      "height": 109,
+      "confidence": 0.933,
+      "text": "Vi8haolana80 ८| Amoi| com"
+    },
+    {
+      "box_id": 9,
+      "x": 1481,
+      "y": 1281,
+      "width": 725,
+      "height": 95,
+      "confidence": 0.971,
+      "text": "5^ श्नहि   नगर मद२"
+    },
+    {
+      "box_id": 10,
+      "x": 1486,
+      "y": 1402,
+      "width": 728,
+      "height": 147,
+      "confidence": 0.65,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1461,
+      "y": 1712,
+      "width": 779,
+      "height": 147,
+      "confidence": 0.945,
+      "text": "ठिशाल म"
+    },
+    {
+      "box_id": 12,
+      "x": 1459,
+      "y": 1838,
+      "width": 776,
+      "height": 104,
+      "confidence": 0.966,
+      "text": "१७al Il @७I3"
+    },
+    {
+      "box_id": 13,
+      "x": 1457,
+      "y": 1940,
+      "width": 773,
+      "height": 100,
+      "confidence": 0.917,
+      "text": "अष्थापक / साजथान"
+    },
+    {
+      "box_id": 14,
+      "x": 1456,
+      "y": 2040,
+      "width": 783,
+      "height": 90,
+      "confidence": 0.915,
+      "text": "ढतला"
+    },
+    {
+      "box_id": 15,
+      "x": 1463,
+      "y": 2135,
+      "width": 776,
+      "height": 109,
+      "confidence": 0.897,
+      "text": "पिना"
+    },
+    {
+      "box_id": 16,
+      "x": 1598,
+      "y": 2235,
+      "width": 491,
+      "height": 61,
+      "confidence": 0.501,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 500,
+      "y": 2457,
+      "width": 328,
+      "height": 152,
+      "confidence": 0.615,
+      "text": "Uimat"
+    },
+    {
+      "box_id": 18,
+      "x": 1552,
+      "y": 2462,
+      "width": 447,
+      "height": 152,
+      "confidence": 0.542,
+      "text": "गिशाल"
+    }
+  ],
+  "Scanned_20260321-2158(2).jpg": [
+    {
+      "box_id": 1,
+      "x": 627,
+      "y": 407,
+      "width": 354,
+      "height": 40,
+      "confidence": 0.29,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1423,
+      "y": 576,
+      "width": 682,
+      "height": 113,
+      "confidence": 0.952,
+      "text": "वर्षा . एम"
+    },
+    {
+      "box_id": 3,
+      "x": 1423,
+      "y": 685,
+      "width": 669,
+      "height": 95,
+      "confidence": 0.918,
+      "text": "9431215672"
+    },
+    {
+      "box_id": 4,
+      "x": 1421,
+      "y": 794,
+      "width": 698,
+      "height": 113,
+      "confidence": 0.94,
+      "text": "ECE I_"
+    },
+    {
+      "box_id": 5,
+      "x": 1423,
+      "y": 890,
+      "width": 669,
+      "height": 77,
+      "confidence": 0.949,
+      "text": "|6 0 3. 2007"
+    },
+    {
+      "box_id": 6,
+      "x": 1421,
+      "y": 967,
+      "width": 673,
+      "height": 77,
+      "confidence": 0.933,
+      "text": "Otve"
+    },
+    {
+      "box_id": 7,
+      "x": 1423,
+      "y": 1045,
+      "width": 695,
+      "height": 77,
+      "confidence": 0.777,
+      "text": "लड़्की"
+    },
+    {
+      "box_id": 8,
+      "x": 1418,
+      "y": 1134,
+      "width": 692,
+      "height": 91,
+      "confidence": 0.789,
+      "text": "43603 75319 Vabha ls tom mal."
+    },
+    {
+      "box_id": 9,
+      "x": 1420,
+      "y": 1225,
+      "width": 689,
+      "height": 91,
+      "confidence": 0.937,
+      "text": "3//6C गाधी  स्ट्रीट शिवानीनगर ,"
+    },
+    {
+      "box_id": 10,
+      "x": 1415,
+      "y": 1343,
+      "width": 685,
+      "height": 136,
+      "confidence": 0.803,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1399,
+      "y": 1637,
+      "width": 743,
+      "height": 141,
+      "confidence": 0.909,
+      "text": "मनीष   कुमार र"
+    },
+    {
+      "box_id": 12,
+      "x": 1397,
+      "y": 1755,
+      "width": 740,
+      "height": 95,
+      "confidence": 0.95,
+      "text": "751523/526"
+    },
+    {
+      "box_id": 13,
+      "x": 1394,
+      "y": 1849,
+      "width": 727,
+      "height": 100,
+      "confidence": 0.955,
+      "text": "दॅ॰ चिकित्सक"
+    },
+    {
+      "box_id": 14,
+      "x": 1394,
+      "y": 1944,
+      "width": 734,
+      "height": 91,
+      "confidence": 0.918,
+      "text": "महाराष्ट्र"
+    },
+    {
+      "box_id": 15,
+      "x": 1389,
+      "y": 2038,
+      "width": 743,
+      "height": 95,
+      "confidence": 0.746,
+      "text": "पिता"
+    },
+    {
+      "box_id": 16,
+      "x": 1510,
+      "y": 2140,
+      "width": 508,
+      "height": 54,
+      "confidence": 0.387,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 413,
+      "y": 2368,
+      "width": 215,
+      "height": 118,
+      "confidence": 0.69,
+      "text": ""
+    },
+    {
+      "box_id": 18,
+      "x": 1452,
+      "y": 2352,
+      "width": 437,
+      "height": 132,
+      "confidence": 0.746,
+      "text": "मनोषकंमर:"
+    }
+  ],
+  "Scanned_20260321-2158.jpg": [
+    {
+      "box_id": 1,
+      "x": 636,
+      "y": 361,
+      "width": 299,
+      "height": 39,
+      "confidence": 0.184,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1411,
+      "y": 552,
+      "width": 663,
+      "height": 111,
+      "confidence": 0.969,
+      "text": "रलीक्स . गश"
+    },
+    {
+      "box_id": 3,
+      "x": 1406,
+      "y": 659,
+      "width": 672,
+      "height": 102,
+      "confidence": 0.961,
+      "text": "q1४ > ७8१८ol 0"
+    },
+    {
+      "box_id": 4,
+      "x": 1403,
+      "y": 766,
+      "width": 678,
+      "height": 111,
+      "confidence": 0.968,
+      "text": "KcF / -"
+    },
+    {
+      "box_id": 5,
+      "x": 1400,
+      "y": 861,
+      "width": 653,
+      "height": 79,
+      "confidence": 0.958,
+      "text": "I३l१l२०० 6"
+    },
+    {
+      "box_id": 6,
+      "x": 1400,
+      "y": 941,
+      "width": 678,
+      "height": 79,
+      "confidence": 0.931,
+      "text": "+Ye ."
+    },
+    {
+      "box_id": 7,
+      "x": 1400,
+      "y": 1016,
+      "width": 678,
+      "height": 79,
+      "confidence": 0.882,
+      "text": ""
+    },
+    {
+      "box_id": 8,
+      "x": 1400,
+      "y": 1099,
+      "width": 666,
+      "height": 102,
+      "confidence": 0.934,
+      "text": "q९Hb8 )०० Qkx lb ("
+    },
+    {
+      "box_id": 9,
+      "x": 1398,
+      "y": 1194,
+      "width": 675,
+      "height": 88,
+      "confidence": 0.966,
+      "text": "O० kTP स्ट्रीट , चेन्नर्ड- ७>5०४"
+    },
+    {
+      "box_id": 10,
+      "x": 1394,
+      "y": 1307,
+      "width": 666,
+      "height": 137,
+      "confidence": 0.935,
+      "text": "निमीनिया"
+    },
+    {
+      "box_id": 11,
+      "x": 1368,
+      "y": 1596,
+      "width": 735,
+      "height": 137,
+      "confidence": 0.943,
+      "text": "ढााहंद्रन ७य"
+    },
+    {
+      "box_id": 12,
+      "x": 1367,
+      "y": 1714,
+      "width": 738,
+      "height": 97,
+      "confidence": 0.962,
+      "text": "9512 678140"
+    },
+    {
+      "box_id": 13,
+      "x": 1362,
+      "y": 1807,
+      "width": 729,
+      "height": 97,
+      "confidence": 0.948,
+      "text": "टथ्वशाय , मदरे"
+    },
+    {
+      "box_id": 14,
+      "x": 1356,
+      "y": 1905,
+      "width": 735,
+      "height": 88,
+      "confidence": 0.964,
+      "text": "चेन्नई , तमिलनाड"
+    },
+    {
+      "box_id": 15,
+      "x": 1362,
+      "y": 1989,
+      "width": 729,
+      "height": 97,
+      "confidence": 0.707,
+      "text": "पिता"
+    },
+    {
+      "box_id": 16,
+      "x": 1473,
+      "y": 2087,
+      "width": 502,
+      "height": 71,
+      "confidence": 0.656,
+      "text": "YbxD Joo| 2"
+    },
+    {
+      "box_id": 17,
+      "x": 451,
+      "y": 2280,
+      "width": 315,
+      "height": 146,
+      "confidence": 0.779,
+      "text": ""
+    },
+    {
+      "box_id": 18,
+      "x": 1419,
+      "y": 2291,
+      "width": 413,
+      "height": 150,
+      "confidence": 0.464,
+      "text": "Ai"
+    }
+  ],
+  "Scanned_20260321-2159(1).jpg": [
+    {
+      "box_id": 1,
+      "x": 599,
+      "y": 381,
+      "width": 347,
+      "height": 44,
+      "confidence": 0.25,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1398,
+      "y": 563,
+      "width": 663,
+      "height": 106,
+      "confidence": 0.969,
+      "text": "काव्या . एश"
+    },
+    {
+      "box_id": 3,
+      "x": 1398,
+      "y": 672,
+      "width": 663,
+      "height": 93,
+      "confidence": 0.933,
+      "text": "8४२4०४१भh I२ 1"
+    },
+    {
+      "box_id": 4,
+      "x": 1392,
+      "y": 779,
+      "width": 675,
+      "height": 119,
+      "confidence": 0.96,
+      "text": "FEEla"
+    },
+    {
+      "box_id": 5,
+      "x": 1394,
+      "y": 876,
+      "width": 647,
+      "height": 75,
+      "confidence": 0.909,
+      "text": "l6 ०२ . 7 ०० 7"
+    },
+    {
+      "box_id": 6,
+      "x": 1392,
+      "y": 952,
+      "width": 650,
+      "height": 75,
+      "confidence": 0.875,
+      "text": "n+Ye"
+    },
+    {
+      "box_id": 7,
+      "x": 1391,
+      "y": 1032,
+      "width": 653,
+      "height": 75,
+      "confidence": 0.863,
+      "text": "mड़की"
+    },
+    {
+      "box_id": 8,
+      "x": 1391,
+      "y": 1116,
+      "width": 659,
+      "height": 93,
+      "confidence": 0.794,
+      "text": "778%726| 0# AuAS२OAAAL : COIA"
+    },
+    {
+      "box_id": 9,
+      "x": 1392,
+      "y": 1202,
+      "width": 663,
+      "height": 88,
+      "confidence": 0.676,
+      "text": "१1, २नफ् + डश्माण"
+    },
+    {
+      "box_id": 10,
+      "x": 1384,
+      "y": 1316,
+      "width": 659,
+      "height": 128,
+      "confidence": 0.597,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1361,
+      "y": 1604,
+      "width": 726,
+      "height": 128,
+      "confidence": 0.968,
+      "text": "सदीप \"२"
+    },
+    {
+      "box_id": 12,
+      "x": 1356,
+      "y": 1724,
+      "width": 716,
+      "height": 102,
+      "confidence": 0.969,
+      "text": "४४ ७ + ६२ 7 २१ |"
+    },
+    {
+      "box_id": 13,
+      "x": 1351,
+      "y": 1822,
+      "width": 719,
+      "height": 93,
+      "confidence": 0.948,
+      "text": "खimd ्ईरमाण"
+    },
+    {
+      "box_id": 14,
+      "x": 1351,
+      "y": 1908,
+      "width": 732,
+      "height": 88,
+      "confidence": 0.983,
+      "text": "्रश्गराज"
+    },
+    {
+      "box_id": 15,
+      "x": 1351,
+      "y": 1999,
+      "width": 719,
+      "height": 93,
+      "confidence": 0.907,
+      "text": "पिना"
+    },
+    {
+      "box_id": 16,
+      "x": 1471,
+      "y": 2097,
+      "width": 492,
+      "height": 57,
+      "confidence": 0.419,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 470,
+      "y": 2332,
+      "width": 372,
+      "height": 102,
+      "confidence": 0.873,
+      "text": "K४५ ~ >"
+    },
+    {
+      "box_id": 18,
+      "x": 1471,
+      "y": 2319,
+      "width": 543,
+      "height": 110,
+      "confidence": 0.768,
+      "text": "S l:-0 ->"
+    }
+  ],
+  "Scanned_20260321-2159(2).jpg": [
+    {
+      "box_id": 1,
+      "x": 629,
+      "y": 366,
+      "width": 332,
+      "height": 40,
+      "confidence": 0.297,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1447,
+      "y": 546,
+      "width": 697,
+      "height": 121,
+      "confidence": 0.927,
+      "text": "मत्र एय"
+    },
+    {
+      "box_id": 3,
+      "x": 1442,
+      "y": 654,
+      "width": 688,
+      "height": 94,
+      "confidence": 0.96,
+      "text": "72 3> 4& 2! 7767"
+    },
+    {
+      "box_id": 4,
+      "x": 1442,
+      "y": 760,
+      "width": 681,
+      "height": 117,
+      "confidence": 0.966,
+      "text": "२७ ! 1"
+    },
+    {
+      "box_id": 5,
+      "x": 1410,
+      "y": 859,
+      "width": 622,
+      "height": 72,
+      "confidence": 0.747,
+      "text": "२२ . 2औ7 07."
+    },
+    {
+      "box_id": 6,
+      "x": 1447,
+      "y": 940,
+      "width": 678,
+      "height": 81,
+      "confidence": 0.712,
+      "text": ""
+    },
+    {
+      "box_id": 7,
+      "x": 1449,
+      "y": 1019,
+      "width": 675,
+      "height": 76,
+      "confidence": 0.814,
+      "text": "लडळ"
+    },
+    {
+      "box_id": 8,
+      "x": 1452,
+      "y": 1104,
+      "width": 694,
+      "height": 94,
+      "confidence": 0.936,
+      "text": "72%423 7727"
+    },
+    {
+      "box_id": 9,
+      "x": 1447,
+      "y": 1197,
+      "width": 678,
+      "height": 90,
+      "confidence": 0.897,
+      "text": "२३ , जर्ग्रान दरयाणा"
+    },
+    {
+      "box_id": 10,
+      "x": 1449,
+      "y": 1307,
+      "width": 694,
+      "height": 139,
+      "confidence": 0.853,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1431,
+      "y": 1608,
+      "width": 750,
+      "height": 139,
+      "confidence": 0.891,
+      "text": "२ंदीप . ए"
+    },
+    {
+      "box_id": 12,
+      "x": 1433,
+      "y": 1725,
+      "width": 746,
+      "height": 94,
+      "confidence": 0.893,
+      "text": "8247672737"
+    },
+    {
+      "box_id": 13,
+      "x": 1436,
+      "y": 1827,
+      "width": 746,
+      "height": 99,
+      "confidence": 0.98,
+      "text": "छोअक हृषयाणा"
+    },
+    {
+      "box_id": 14,
+      "x": 1433,
+      "y": 1917,
+      "width": 746,
+      "height": 81,
+      "confidence": 0.943,
+      "text": "हरयाणा"
+    },
+    {
+      "box_id": 15,
+      "x": 1434,
+      "y": 2009,
+      "width": 750,
+      "height": 94,
+      "confidence": 0.905,
+      "text": "णता"
+    },
+    {
+      "box_id": 16,
+      "x": 1548,
+      "y": 2115,
+      "width": 528,
+      "height": 54,
+      "confidence": 0.66,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 518,
+      "y": 2342,
+      "width": 365,
+      "height": 112,
+      "confidence": 0.653,
+      "text": "olor- 9"
+    },
+    {
+      "box_id": 18,
+      "x": 1456,
+      "y": 2326,
+      "width": 322,
+      "height": 126,
+      "confidence": 0.676,
+      "text": "Cded"
+    }
+  ],
+  "Scanned_20260321-2159.jpg": [
+    {
+      "box_id": 1,
+      "x": 628,
+      "y": 312,
+      "width": 433,
+      "height": 45,
+      "confidence": 0.416,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1473,
+      "y": 573,
+      "width": 668,
+      "height": 110,
+      "confidence": 0.944,
+      "text": "पिररन्न क्ुमार . नः र"
+    },
+    {
+      "box_id": 3,
+      "x": 1473,
+      "y": 677,
+      "width": 681,
+      "height": 96,
+      "confidence": 0.974,
+      "text": "Qi8७५ld॰ ID २b"
+    },
+    {
+      "box_id": 4,
+      "x": 1469,
+      "y": 778,
+      "width": 675,
+      "height": 114,
+      "confidence": 0.967,
+      "text": "ECE, -"
+    },
+    {
+      "box_id": 5,
+      "x": 1451,
+      "y": 879,
+      "width": 639,
+      "height": 78,
+      "confidence": 0.581,
+      "text": "07: 3 Q००7"
+    },
+    {
+      "box_id": 6,
+      "x": 1451,
+      "y": 957,
+      "width": 645,
+      "height": 78,
+      "confidence": 0.763,
+      "text": "8+"
+    },
+    {
+      "box_id": 7,
+      "x": 1469,
+      "y": 1037,
+      "width": 688,
+      "height": 73,
+      "confidence": 0.671,
+      "text": "डका"
+    },
+    {
+      "box_id": 8,
+      "x": 1466,
+      "y": 1124,
+      "width": 681,
+      "height": 100,
+      "confidence": 0.893,
+      "text": "8!81 ७७ 5४  3 Qoonna @ QmoiL Coco"
+    },
+    {
+      "box_id": 9,
+      "x": 1463,
+      "y": 1218,
+      "width": 688,
+      "height": 87,
+      "confidence": 0.854,
+      "text": "O७ रीड"
+    },
+    {
+      "box_id": 10,
+      "x": 1464,
+      "y": 1333,
+      "width": 685,
+      "height": 142,
+      "confidence": 0.848,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1438,
+      "y": 1627,
+      "width": 743,
+      "height": 133,
+      "confidence": 0.917,
+      "text": "रठी ठ"
+    },
+    {
+      "box_id": 12,
+      "x": 1437,
+      "y": 1749,
+      "width": 740,
+      "height": 100,
+      "confidence": 0.932,
+      "text": "I0 ७७ 2b ७४ AS"
+    },
+    {
+      "box_id": 13,
+      "x": 1437,
+      "y": 1854,
+      "width": 740,
+      "height": 110,
+      "confidence": 0.948,
+      "text": "बिवठेज्न / मतरे"
+    },
+    {
+      "box_id": 14,
+      "x": 1432,
+      "y": 1948,
+      "width": 750,
+      "height": 87,
+      "confidence": 0.945,
+      "text": "तमीलना"
+    },
+    {
+      "box_id": 15,
+      "x": 1435,
+      "y": 2045,
+      "width": 743,
+      "height": 96,
+      "confidence": 0.923,
+      "text": "पिता"
+    },
+    {
+      "box_id": 16,
+      "x": 1552,
+      "y": 2153,
+      "width": 508,
+      "height": 45,
+      "confidence": 0.784,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 481,
+      "y": 2361,
+      "width": 355,
+      "height": 133,
+      "confidence": 0.574,
+      "text": ""
+    },
+    {
+      "box_id": 18,
+      "x": 1445,
+      "y": 2373,
+      "width": 300,
+      "height": 137,
+      "confidence": 0.366,
+      "text": ""
+    }
+  ],
+  "Scanned_20260321-2200(1).jpg": [
+    {
+      "box_id": 1,
+      "x": 627,
+      "y": 370,
+      "width": 352,
+      "height": 40,
+      "confidence": 0.192,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1435,
+      "y": 564,
+      "width": 672,
+      "height": 109,
+      "confidence": 0.922,
+      "text": "प्रना   वर्मा"
+    },
+    {
+      "box_id": 3,
+      "x": 1438,
+      "y": 668,
+      "width": 672,
+      "height": 100,
+      "confidence": 0.978,
+      "text": "8 61510 26 7052"
+    },
+    {
+      "box_id": 4,
+      "x": 1438,
+      "y": 771,
+      "width": 666,
+      "height": 113,
+      "confidence": 0.923,
+      "text": "IT / IU"
+    },
+    {
+      "box_id": 5,
+      "x": 1446,
+      "y": 871,
+      "width": 624,
+      "height": 68,
+      "confidence": 0.821,
+      "text": "2/ )o8/2005"
+    },
+    {
+      "box_id": 6,
+      "x": 1426,
+      "y": 946,
+      "width": 631,
+      "height": 72,
+      "confidence": 0.715,
+      "text": "0 +Y"
+    },
+    {
+      "box_id": 7,
+      "x": 1428,
+      "y": 1023,
+      "width": 634,
+      "height": 72,
+      "confidence": 0.527,
+      "text": "लडका"
+    },
+    {
+      "box_id": 8,
+      "x": 1447,
+      "y": 1110,
+      "width": 679,
+      "height": 91,
+      "confidence": 0.898,
+      "text": "4&523!470/Pग|^`Yomne १m ८ con"
+    },
+    {
+      "box_id": 9,
+      "x": 1447,
+      "y": 1198,
+      "width": 679,
+      "height": 95,
+      "confidence": 0.906,
+      "text": "2 १८ राजद नगर  तरू्नऊ"
+    },
+    {
+      "box_id": 10,
+      "x": 1457,
+      "y": 1314,
+      "width": 685,
+      "height": 136,
+      "confidence": 0.853,
+      "text": "Nona"
+    },
+    {
+      "box_id": 11,
+      "x": 1439,
+      "y": 1608,
+      "width": 733,
+      "height": 131,
+      "confidence": 0.91,
+      "text": "वर्मा रागे २७"
+    },
+    {
+      "box_id": 12,
+      "x": 1441,
+      "y": 1731,
+      "width": 736,
+      "height": 95,
+      "confidence": 0.953,
+      "text": "636१७3 ७२ I$"
+    },
+    {
+      "box_id": 13,
+      "x": 1441,
+      "y": 1829,
+      "width": 736,
+      "height": 100,
+      "confidence": 0.991,
+      "text": "व्यापार ३ऋ प्रदेैशा"
+    },
+    {
+      "box_id": 14,
+      "x": 1441,
+      "y": 1922,
+      "width": 736,
+      "height": 95,
+      "confidence": 0.943,
+      "text": "3=ू प्रदेठ्"
+    },
+    {
+      "box_id": 15,
+      "x": 1447,
+      "y": 2013,
+      "width": 736,
+      "height": 95,
+      "confidence": 0.943,
+      "text": "पिता -"
+    },
+    {
+      "box_id": 16,
+      "x": 1551,
+      "y": 2115,
+      "width": 522,
+      "height": 54,
+      "confidence": 0.459,
+      "text": "D :"
+    },
+    {
+      "box_id": 17,
+      "x": 533,
+      "y": 2361,
+      "width": 355,
+      "height": 118,
+      "confidence": 0.715,
+      "text": ""
+    },
+    {
+      "box_id": 18,
+      "x": 1521,
+      "y": 2343,
+      "width": 422,
+      "height": 118,
+      "confidence": 0.758,
+      "text": "रान २ा"
+    }
+  ],
+  "Scanned_20260321-2200.jpg": [
+    {
+      "box_id": 1,
+      "x": 1333,
+      "y": 509,
+      "width": 628,
+      "height": 102,
+      "confidence": 0.97,
+      "text": "अम२ कान . याः"
+    },
+    {
+      "box_id": 2,
+      "x": 1330,
+      "y": 606,
+      "width": 628,
+      "height": 90,
+      "confidence": 0.97,
+      "text": "११ 3| २४०| 8० ७०"
+    },
+    {
+      "box_id": 3,
+      "x": 1329,
+      "y": 706,
+      "width": 625,
+      "height": 102,
+      "confidence": 0.944,
+      "text": "ECE / -"
+    },
+    {
+      "box_id": 4,
+      "x": 1327,
+      "y": 794,
+      "width": 622,
+      "height": 73,
+      "confidence": 0.916,
+      "text": "८ठ . १० २०० 7"
+    },
+    {
+      "box_id": 5,
+      "x": 1326,
+      "y": 866,
+      "width": 619,
+      "height": 69,
+      "confidence": 0.914,
+      "text": "B +v९"
+    },
+    {
+      "box_id": 6,
+      "x": 1329,
+      "y": 935,
+      "width": 643,
+      "height": 69,
+      "confidence": 0.879,
+      "text": "लडका"
+    },
+    {
+      "box_id": 7,
+      "x": 1327,
+      "y": 1013,
+      "width": 628,
+      "height": 94,
+      "confidence": 0.928,
+      "text": "८४१० ७१६| 8१ O^ kox Amax Co2"
+    },
+    {
+      "box_id": 8,
+      "x": 1326,
+      "y": 1101,
+      "width": 631,
+      "height": 81,
+      "confidence": 0.971,
+      "text": "टि॰ भग२ २म॰्थान २4 '"
+    },
+    {
+      "box_id": 9,
+      "x": 1321,
+      "y": 1204,
+      "width": 634,
+      "height": 122,
+      "confidence": 0.862,
+      "text": ""
+    },
+    {
+      "box_id": 10,
+      "x": 1311,
+      "y": 1472,
+      "width": 685,
+      "height": 126,
+      "confidence": 0.951,
+      "text": "पाशे कन क ॰"
+    },
+    {
+      "box_id": 11,
+      "x": 1311,
+      "y": 1578,
+      "width": 685,
+      "height": 86,
+      "confidence": 0.967,
+      "text": "१५ ३४१ 5|I० 7"
+    },
+    {
+      "box_id": 12,
+      "x": 1305,
+      "y": 1662,
+      "width": 673,
+      "height": 90,
+      "confidence": 0.963,
+      "text": "बिस्नेस / शाजशान"
+    },
+    {
+      "box_id": 13,
+      "x": 1302,
+      "y": 1750,
+      "width": 691,
+      "height": 77,
+      "confidence": 0.903,
+      "text": "दिल्ली"
+    },
+    {
+      "box_id": 14,
+      "x": 1306,
+      "y": 1830,
+      "width": 682,
+      "height": 90,
+      "confidence": 0.871,
+      "text": "पिता"
+    },
+    {
+      "box_id": 15,
+      "x": 1418,
+      "y": 1922,
+      "width": 448,
+      "height": 61,
+      "confidence": 0.739,
+      "text": "t२W 6१२जI8"
+    },
+    {
+      "box_id": 16,
+      "x": 475,
+      "y": 2147,
+      "width": 330,
+      "height": 94,
+      "confidence": 0.828,
+      "text": "##~<"
+    },
+    {
+      "box_id": 17,
+      "x": 1416,
+      "y": 2125,
+      "width": 457,
+      "height": 114,
+      "confidence": 0.692,
+      "text": "पारकान"
+    }
+  ],
+  "Scanned_20260321-2201(1).jpg": [
+    {
+      "box_id": 1,
+      "x": 614,
+      "y": 315,
+      "width": 332,
+      "height": 45,
+      "confidence": 0.15,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 628,
+      "y": 333,
+      "width": 304,
+      "height": 36,
+      "confidence": 0.261,
+      "text": ""
+    },
+    {
+      "box_id": 3,
+      "x": 1443,
+      "y": 509,
+      "width": 678,
+      "height": 117,
+      "confidence": 0.885,
+      "text": "४a 91"
+    },
+    {
+      "box_id": 4,
+      "x": 1443,
+      "y": 613,
+      "width": 665,
+      "height": 90,
+      "confidence": 0.883,
+      "text": "418)931<49"
+    },
+    {
+      "box_id": 5,
+      "x": 1443,
+      "y": 714,
+      "width": 678,
+      "height": 121,
+      "confidence": 0.901,
+      "text": "CS२ / _"
+    },
+    {
+      "box_id": 6,
+      "x": 1445,
+      "y": 814,
+      "width": 662,
+      "height": 76,
+      "confidence": 0.926,
+      "text": ""
+    },
+    {
+      "box_id": 7,
+      "x": 1449,
+      "y": 890,
+      "width": 665,
+      "height": 76,
+      "confidence": 0.902,
+      "text": ""
+    },
+    {
+      "box_id": 8,
+      "x": 1451,
+      "y": 969,
+      "width": 681,
+      "height": 81,
+      "confidence": 0.862,
+      "text": "msp !"
+    },
+    {
+      "box_id": 9,
+      "x": 1452,
+      "y": 1055,
+      "width": 684,
+      "height": 90,
+      "confidence": 0.937,
+      "text": "B२zor9४e| Siva @0 Amail ro"
+    },
+    {
+      "box_id": 10,
+      "x": 1457,
+      "y": 1145,
+      "width": 675,
+      "height": 90,
+      "confidence": 0.968,
+      "text": "2व२ ठम २ < Yoant < 2 ५"
+    },
+    {
+      "box_id": 11,
+      "x": 1451,
+      "y": 1260,
+      "width": 675,
+      "height": 130,
+      "confidence": 0.847,
+      "text": ""
+    },
+    {
+      "box_id": 12,
+      "x": 1445,
+      "y": 1549,
+      "width": 743,
+      "height": 139,
+      "confidence": 0.916,
+      "text": "वाम्ा २१ब"
+    },
+    {
+      "box_id": 13,
+      "x": 1443,
+      "y": 1673,
+      "width": 740,
+      "height": 99,
+      "confidence": 0.973,
+      "text": "8386#82438"
+    },
+    {
+      "box_id": 14,
+      "x": 1445,
+      "y": 1770,
+      "width": 755,
+      "height": 103,
+      "confidence": 0.965,
+      "text": "बिश्नेस / रानव्ान"
+    },
+    {
+      "box_id": 15,
+      "x": 1445,
+      "y": 1867,
+      "width": 755,
+      "height": 90,
+      "confidence": 0.99,
+      "text": "चेत्र॰"
+    },
+    {
+      "box_id": 16,
+      "x": 1449,
+      "y": 1962,
+      "width": 752,
+      "height": 99,
+      "confidence": 0.957,
+      "text": "पपित"
+    },
+    {
+      "box_id": 17,
+      "x": 1558,
+      "y": 2056,
+      "width": 541,
+      "height": 72,
+      "confidence": 0.526,
+      "text": ") : K५५> उ 8 १8"
+    },
+    {
+      "box_id": 18,
+      "x": 521,
+      "y": 2318,
+      "width": 264,
+      "height": 117,
+      "confidence": 0.416,
+      "text": ""
+    },
+    {
+      "box_id": 19,
+      "x": 1507,
+      "y": 2293,
+      "width": 388,
+      "height": 112,
+      "confidence": 0.756,
+      "text": "Q"
+    }
+  ],
+  "Scanned_20260321-2201.jpg": [
+    {
+      "box_id": 1,
+      "x": 585,
+      "y": 378,
+      "width": 326,
+      "height": 45,
+      "confidence": 0.306,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1402,
+      "y": 567,
+      "width": 685,
+      "height": 108,
+      "confidence": 0.961,
+      "text": "रप्रसआग Vl"
+    },
+    {
+      "box_id": 3,
+      "x": 1402,
+      "y": 673,
+      "width": 691,
+      "height": 94,
+      "confidence": 0.953,
+      "text": "S?>etwo)x"
+    },
+    {
+      "box_id": 4,
+      "x": 1402,
+      "y": 783,
+      "width": 691,
+      "height": 117,
+      "confidence": 0.91,
+      "text": "६९ (य"
+    },
+    {
+      "box_id": 5,
+      "x": 1402,
+      "y": 878,
+      "width": 691,
+      "height": 81,
+      "confidence": 0.863,
+      "text": "I५  I Pw४"
+    },
+    {
+      "box_id": 6,
+      "x": 1402,
+      "y": 959,
+      "width": 691,
+      "height": 81,
+      "confidence": 0.898,
+      "text": "Aive"
+    },
+    {
+      "box_id": 7,
+      "x": 1407,
+      "y": 1040,
+      "width": 701,
+      "height": 81,
+      "confidence": 0.858,
+      "text": "माहेत"
+    },
+    {
+      "box_id": 8,
+      "x": 1403,
+      "y": 1121,
+      "width": 694,
+      "height": 90,
+      "confidence": 0.944,
+      "text": "५sleS ५I8२awwjakexx Cowxikcon"
+    },
+    {
+      "box_id": 9,
+      "x": 1402,
+      "y": 1214,
+      "width": 697,
+      "height": 94,
+      "confidence": 0.971,
+      "text": "=s लगर जथफर *3620|2 सथाल"
+    },
+    {
+      "box_id": 10,
+      "x": 1403,
+      "y": 1331,
+      "width": 688,
+      "height": 130,
+      "confidence": 0.741,
+      "text": "नेडो"
+    },
+    {
+      "box_id": 11,
+      "x": 1383,
+      "y": 1623,
+      "width": 749,
+      "height": 130,
+      "confidence": 0.823,
+      "text": "पारी ८"
+    },
+    {
+      "box_id": 12,
+      "x": 1379,
+      "y": 1743,
+      "width": 742,
+      "height": 99,
+      "confidence": 0.915,
+      "text": "GI२९५$i७९&"
+    },
+    {
+      "box_id": 13,
+      "x": 1376,
+      "y": 1840,
+      "width": 749,
+      "height": 94,
+      "confidence": 0.959,
+      "text": "यापारी जयफ़२"
+    },
+    {
+      "box_id": 14,
+      "x": 1375,
+      "y": 1937,
+      "width": 752,
+      "height": 90,
+      "confidence": 0.976,
+      "text": "शलस्थान"
+    },
+    {
+      "box_id": 15,
+      "x": 1379,
+      "y": 2029,
+      "width": 749,
+      "height": 94,
+      "confidence": 0.745,
+      "text": "टपा"
+    },
+    {
+      "box_id": 16,
+      "x": 1488,
+      "y": 2123,
+      "width": 544,
+      "height": 58,
+      "confidence": 0.436,
+      "text": ") :"
+    },
+    {
+      "box_id": 17,
+      "x": 414,
+      "y": 2362,
+      "width": 265,
+      "height": 94,
+      "confidence": 0.672,
+      "text": ""
+    },
+    {
+      "box_id": 18,
+      "x": 1330,
+      "y": 2360,
+      "width": 214,
+      "height": 99,
+      "confidence": 0.792,
+      "text": ""
+    }
+  ],
+  "Scanned_20260321-2202.jpg": [
+    {
+      "box_id": 1,
+      "x": 608,
+      "y": 329,
+      "width": 335,
+      "height": 35,
+      "confidence": 0.366,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1412,
+      "y": 512,
+      "width": 705,
+      "height": 115,
+      "confidence": 0.977,
+      "text": "आरनी शर्माि २"
+    },
+    {
+      "box_id": 3,
+      "x": 1417,
+      "y": 623,
+      "width": 702,
+      "height": 97,
+      "confidence": 0.95,
+      "text": "२३१२५ l० ५5 ०० 3"
+    },
+    {
+      "box_id": 4,
+      "x": 1418,
+      "y": 730,
+      "width": 686,
+      "height": 115,
+      "confidence": 0.972,
+      "text": "cS= IT"
+    },
+    {
+      "box_id": 5,
+      "x": 1418,
+      "y": 832,
+      "width": 692,
+      "height": 71,
+      "confidence": 0.939,
+      "text": "I५ lo8 २००७"
+    },
+    {
+      "box_id": 6,
+      "x": 1418,
+      "y": 910,
+      "width": 692,
+      "height": 75,
+      "confidence": 0.903,
+      "text": "Atx"
+    },
+    {
+      "box_id": 7,
+      "x": 1418,
+      "y": 984,
+      "width": 692,
+      "height": 80,
+      "confidence": 0.831,
+      "text": "ms+"
+    },
+    {
+      "box_id": 8,
+      "x": 1423,
+      "y": 1073,
+      "width": 702,
+      "height": 97,
+      "confidence": 0.869,
+      "text": "Q8\"८ 5 +3210 | aati XiamQamail Co"
+    },
+    {
+      "box_id": 9,
+      "x": 1414,
+      "y": 1166,
+      "width": 721,
+      "height": 89,
+      "confidence": 0.82,
+      "text": "२ , नष्मी निगर Dयपर शसस्थान B2z%l"
+    },
+    {
+      "box_id": 10,
+      "x": 1414,
+      "y": 1282,
+      "width": 721,
+      "height": 133,
+      "confidence": 0.777,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1401,
+      "y": 1578,
+      "width": 759,
+      "height": 138,
+      "confidence": 0.813,
+      "text": "शहल -"
+    },
+    {
+      "box_id": 12,
+      "x": 1402,
+      "y": 1698,
+      "width": 769,
+      "height": 93,
+      "confidence": 0.968,
+      "text": "४ ८२5| २३झ ४८"
+    },
+    {
+      "box_id": 13,
+      "x": 1401,
+      "y": 1796,
+      "width": 759,
+      "height": 102,
+      "confidence": 0.981,
+      "text": "बेस्नेश / ताजय्पान"
+    },
+    {
+      "box_id": 14,
+      "x": 1401,
+      "y": 1890,
+      "width": 766,
+      "height": 84,
+      "confidence": 0.929,
+      "text": "सेत्रड़"
+    },
+    {
+      "box_id": 15,
+      "x": 1402,
+      "y": 1988,
+      "width": 769,
+      "height": 93,
+      "confidence": 0.89,
+      "text": "(पेना"
+    },
+    {
+      "box_id": 16,
+      "x": 1530,
+      "y": 2090,
+      "width": 533,
+      "height": 57,
+      "confidence": 0.267,
+      "text": "A१pxN2दS o"
+    },
+    {
+      "box_id": 17,
+      "x": 483,
+      "y": 2306,
+      "width": 328,
+      "height": 124,
+      "confidence": 0.59,
+      "text": "4>"
+    },
+    {
+      "box_id": 18,
+      "x": 1538,
+      "y": 2311,
+      "width": 446,
+      "height": 133,
+      "confidence": 0.457,
+      "text": "Ly"
+    }
+  ],
+  "Scanned_20260321-2204.jpg": [
+    {
+      "box_id": 1,
+      "x": 641,
+      "y": 415,
+      "width": 307,
+      "height": 37,
+      "confidence": 0.406,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1335,
+      "y": 570,
+      "width": 585,
+      "height": 99,
+      "confidence": 0.896,
+      "text": "रक्षणा 6"
+    },
+    {
+      "box_id": 3,
+      "x": 1333,
+      "y": 656,
+      "width": 588,
+      "height": 82,
+      "confidence": 0.953,
+      "text": "१०$ 5 ७०४ !२५ 1 3"
+    },
+    {
+      "box_id": 4,
+      "x": 1331,
+      "y": 749,
+      "width": 582,
+      "height": 95,
+      "confidence": 0.969,
+      "text": "E CE 0"
+    },
+    {
+      "box_id": 5,
+      "x": 1335,
+      "y": 832,
+      "width": 597,
+      "height": 70,
+      "confidence": 0.914,
+      "text": "२ ०. ०२ 2007"
+    },
+    {
+      "box_id": 6,
+      "x": 1336,
+      "y": 900,
+      "width": 594,
+      "height": 66,
+      "confidence": 0.861,
+      "text": ""
+    },
+    {
+      "box_id": 7,
+      "x": 1335,
+      "y": 966,
+      "width": 597,
+      "height": 66,
+      "confidence": 0.906,
+      "text": "लड"
+    },
+    {
+      "box_id": 8,
+      "x": 1336,
+      "y": 1039,
+      "width": 600,
+      "height": 78,
+      "confidence": 0.906,
+      "text": "१4१5^ 8१४०० hakshon2 phaunat Cor Cma`L{"
+    },
+    {
+      "box_id": 9,
+      "x": 1336,
+      "y": 1117,
+      "width": 594,
+      "height": 78,
+      "confidence": 0.924,
+      "text": "2 ^ गणपति गठ२ नई"
+    },
+    {
+      "box_id": 10,
+      "x": 1333,
+      "y": 1220,
+      "width": 605,
+      "height": 119,
+      "confidence": 0.817,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1312,
+      "y": 1474,
+      "width": 654,
+      "height": 123,
+      "confidence": 0.909,
+      "text": "ब२त बहरम सा"
+    },
+    {
+      "box_id": 12,
+      "x": 1313,
+      "y": 1578,
+      "width": 657,
+      "height": 82,
+      "confidence": 0.969,
+      "text": "458472840 0"
+    },
+    {
+      "box_id": 13,
+      "x": 1316,
+      "y": 1664,
+      "width": 663,
+      "height": 90,
+      "confidence": 0.973,
+      "text": "डॉक्ट२ टिल्ती"
+    },
+    {
+      "box_id": 14,
+      "x": 1309,
+      "y": 1751,
+      "width": 660,
+      "height": 82,
+      "confidence": 0.965,
+      "text": "नई दि"
+    },
+    {
+      "box_id": 15,
+      "x": 1309,
+      "y": 1834,
+      "width": 660,
+      "height": 82,
+      "confidence": 0.927,
+      "text": "पिता"
+    },
+    {
+      "box_id": 16,
+      "x": 1407,
+      "y": 1929,
+      "width": 465,
+      "height": 41,
+      "confidence": 0.576,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 512,
+      "y": 2154,
+      "width": 341,
+      "height": 103,
+      "confidence": 0.662,
+      "text": "24<*%^1"
+    },
+    {
+      "box_id": 18,
+      "x": 1402,
+      "y": 2125,
+      "width": 439,
+      "height": 119,
+      "confidence": 0.834,
+      "text": "Qarat Bkekaar"
+    }
+  ],
+  "Scanned_20260321-2205.jpg": [
+    {
+      "box_id": 1,
+      "x": 555,
+      "y": 381,
+      "width": 304,
+      "height": 31,
+      "confidence": 0.345,
+      "text": ""
+    },
+    {
+      "box_id": 2,
+      "x": 1237,
+      "y": 521,
+      "width": 580,
+      "height": 93,
+      "confidence": 0.936,
+      "text": "पततषा"
+    },
+    {
+      "box_id": 3,
+      "x": 1237,
+      "y": 611,
+      "width": 580,
+      "height": 77,
+      "confidence": 0.973,
+      "text": "९४२1 ५० १ ९४ 1"
+    },
+    {
+      "box_id": 4,
+      "x": 1241,
+      "y": 698,
+      "width": 571,
+      "height": 97,
+      "confidence": 0.982,
+      "text": "LYU ( 4"
+    },
+    {
+      "box_id": 5,
+      "x": 1242,
+      "y": 776,
+      "width": 568,
+      "height": 66,
+      "confidence": 0.886,
+      "text": ""
+    },
+    {
+      "box_id": 6,
+      "x": 1242,
+      "y": 842,
+      "width": 580,
+      "height": 66,
+      "confidence": 0.844,
+      "text": "O+ve"
+    },
+    {
+      "box_id": 7,
+      "x": 1244,
+      "y": 907,
+      "width": 582,
+      "height": 62,
+      "confidence": 0.86,
+      "text": "Al क)"
+    },
+    {
+      "box_id": 8,
+      "x": 1244,
+      "y": 979,
+      "width": 577,
+      "height": 73,
+      "confidence": 0.916,
+      "text": "७२ 8१L ८१ ०४ ? Palhi cum"
+    },
+    {
+      "box_id": 9,
+      "x": 1241,
+      "y": 1051,
+      "width": 582,
+      "height": 77,
+      "confidence": 0.945,
+      "text": "740011(8170317 2 फ अवत२ रटट - २lvla९"
+    },
+    {
+      "box_id": 10,
+      "x": 1239,
+      "y": 1150,
+      "width": 585,
+      "height": 112,
+      "confidence": 0.788,
+      "text": ""
+    },
+    {
+      "box_id": 11,
+      "x": 1229,
+      "y": 1390,
+      "width": 639,
+      "height": 116,
+      "confidence": 0.907,
+      "text": "साक२ वि"
+    },
+    {
+      "box_id": 12,
+      "x": 1228,
+      "y": 1489,
+      "width": 637,
+      "height": 81,
+      "confidence": 0.937,
+      "text": "Q७ 4| 0s^88"
+    },
+    {
+      "box_id": 13,
+      "x": 1231,
+      "y": 1575,
+      "width": 625,
+      "height": 81,
+      "confidence": 0.968,
+      "text": "ति२्ने२ २l v१ शन"
+    },
+    {
+      "box_id": 14,
+      "x": 1227,
+      "y": 1652,
+      "width": 645,
+      "height": 73,
+      "confidence": 0.941,
+      "text": "गैक्तक"
+    },
+    {
+      "box_id": 15,
+      "x": 1228,
+      "y": 1728,
+      "width": 642,
+      "height": 77,
+      "confidence": 0.921,
+      "text": ""
+    },
+    {
+      "box_id": 16,
+      "x": 1352,
+      "y": 1816,
+      "width": 383,
+      "height": 35,
+      "confidence": 0.526,
+      "text": ""
+    },
+    {
+      "box_id": 17,
+      "x": 462,
+      "y": 2009,
+      "width": 292,
+      "height": 109,
+      "confidence": 0.863,
+      "text": "Rakiel"
+    },
+    {
+      "box_id": 18,
+      "x": 1316,
+      "y": 1997,
+      "width": 267,
+      "height": 109,
+      "confidence": 0.431,
+      "text": ""
+    }
+  ]
+}
