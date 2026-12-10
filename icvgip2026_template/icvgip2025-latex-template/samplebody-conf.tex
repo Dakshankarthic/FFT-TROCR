@@ -1,0 +1,180 @@
+% =========================================================================
+% SECTION 1: INTRODUCTION
+% =========================================================================
+\section{Introduction}
+Text plays a vital role in communication to express and share our information with others. In this modern era, many electronic gadgets have been developed to create and store digital documents, but even now, handwritten documents are widely preferred in numerous fields such as education, banking and finance, government and legal sectors, historical and archival records, research, business, healthcare, postal services, and personal documentation. Therefore, handwritten documents play a significant role in our modern digital world. 
+
+In this fast-moving world, maintaining, securing, and easily searching information stored exclusively in physical handwritten document formats is difficult. Consequently, converting these physical records into digitized formats via Handwritten Text Recognition (HTR) has become imperative. However, HTR presents notable challenges when converting human-written text into digital formats:
+\begin{itemize}
+    \item \textbf{Intra- and Inter-Writer Variations:} Significant variation exists in handwriting styles; even the same individual may write the same letter differently across different document sections.
+    \item \textbf{Physical Degradations:} Ink degradation, bleeding, irregular document alignment, unclear handwriting, and inconsistent inter-word spacing frequently degrade recognition fidelity.
+    \item \textbf{Multilingual and Complex Scripts:} Multilingual form filling creates a major bottleneck in HTR because different languages possess distinct character geometries, diacritic placements, and writing styles. These issues become particularly severe when processing large volumes of handwritten forms and official reports.
+\end{itemize}
+
+% -------------------------------------------------------------------------
+% FIGURE 1: Overall Architecture Pipeline (Replace with your image)
+% -------------------------------------------------------------------------
+\begin{figure}[t]
+    \centering
+    % <<< REPLACE 'images/figure1.png' WITH YOUR ARCHITECTURE / PIPELINE IMAGE >>>
+    \includegraphics[width=\linewidth]{images/figure1.png}
+    \caption{Overall proposed two-stage framework for bilingual handwritten document detection (YOLOv11) and recognition (DANCE-TrOCR).}
+    \label{fig:pipeline_overview}
+\end{figure}
+
+To address these challenges, automated text detection and digitization systems have been developed to automatically extract handwritten content from scanned documents or images, recognize characters, and convert them into editable digital information. By employing modern computer vision and Optical Character Recognition (OCR) algorithms, these systems identify handwritten regions---often utilizing bounding boxes---and convert the extracted content into digital form with improved accuracy. The introduction of such automated systems provides a faster, more accurate, reliable, and efficient approach for converting handwritten information into usable digital formats. These systems optimize data processing time, improve record accessibility, and reduce dependency on manual data entry.
+
+In previous works, the implementation of a modular and transformer-based model like YOLOv11 to detect the Region of Interest (ROI) with transformer-based recognizers such as Focused Fine-Tuning Causal Attention (FFTCA-TrOCR) showed more effective handwritten text recognition than standard OCR. In addition, the proposed model is utilized for bilingual handwritten text recognition on our newly compiled dataset named \textbf{HA-117}, which contains diverse handwriting styles and versatile fonts. While it shows high accuracy for English character recognition, it exhibits limitations when confronted with heavy morphological noise and Hindi language recognition due to out-of-vocabulary tokens and an over-reliance on decoder-side adaptation.
+
+\subsection{Literature Review}
+The existing research on OCR has progressively evolved from conventional text detection and recognition methods toward integrated, multilingual, handwritten, and vision-language-based architectures. Bartz et al.~\cite{bartz2017stn} introduced STN-OCR, demonstrating the integration of text detection and recognition within a single neural network, while Veit et al.~\cite{veit2016coco} developed the COCO-Text dataset and benchmark for evaluating text detection and recognition in natural images. Singh et al.~\cite{singh2021textocr} proposed TextOCR to address large-scale recognition of arbitrarily shaped scene text, and Raisi et al.~\cite{raisi2020text} provided a comprehensive review of text detection and recognition in unconstrained environments, highlighting major challenges in real-world OCR.
+
+For handwritten and low-resource recognition, Dey et al.~\cite{dey2025handwritten} investigated HTR for low-resource languages, while Mishra and Ram~\cite{mishra2023handwritten} explored CNN-based handwritten text recognition. Arif and Farid~\cite{arif2025press} examined the evolution of Urdu text recognition, whereas Kasuba et al.~\cite{kasuba2025platter} proposed PLATTER for page-level handwritten text recognition in Indic scripts. Li et al.~\cite{li2026dtrnet} introduced DTRNet for handwritten Chinese text recognition using dual text-radical decoding and faked-character detection. Script-specific OCR studies include the investigation of Khmer font effects by Nom et al.~\cite{nom2025evaluating}, the LOGIOS system for Greek polytonic OCR by Konstantinos and Goutsos~\cite{konstantinos2025logios}, the Modi-to-Devanagari transliteration framework proposed by Kausadikar et al.~\cite{kausadikar2025historic}, the SARD synthetic Arabic OCR dataset introduced by Nacar et al.~\cite{nacar2025sard}, and the dual-conditional diffusion framework for oracle bone inscription decipherment presented by Wu et al.~\cite{wu2025text}.
+
+Recent developments have further shifted toward unified Transformer and vision-language architectures. Wei et al.~\cite{wei2024general} proposed General OCR Theory (OCR-2.0) as a unified end-to-end OCR framework, while Yu et al.~\cite{yu2024texthawk2} introduced TextHawk2 for bilingual OCR and grounding with efficient visual-token utilization. Wei et al.~\cite{wei2025deepseek} presented DeepSeek-OCR based on optical context compression, and Xing et al.~\cite{xing2025see} investigated visual text reading from tokenization to visual recognition. Guan et al.~\cite{guan2025token} developed a token-level text-image foundation model for document understanding, demonstrating the increasing integration of visual and textual representations. In parallel, image enhancement techniques have been explored to improve OCR performance on degraded text, with Ye et al.~\cite{ye2025textsr} proposing TextSR for diffusion-based super-resolution guided by multilingual OCR information and Niu et al.~\cite{niu2026dualtsr} introducing DualTSR for scene-text image super-resolution. Della Fiore et al.~\cite{della2025end} investigated semantic preservation in text-aware image compression, emphasizing the importance of retaining textual information during image processing. In the context of document digitization, Sinha and B. S.~\cite{sinha2025digitization} examined OCR-based document and information extraction, while Bourne~\cite{bourne2025reading} explored image-to-text language models for digitizing historical newspapers. Dhouib et al.~\cite{dhouib2023docparser} proposed DocParser, an OCR-free approach for information extraction from visually rich documents. Further contributions include METATR~\cite{boillet2026metatr}, foveated reading~\cite{brander2025reading}, comics text recognition~\cite{soykan2024comprehensive}, and token pruning strategies~\cite{wan2026rtprune}.
+
+Collectively, these studies demonstrate the transition toward specialized handwritten, multilingual, and attention-based pipelines. However, challenges remain in adapting pretrained recognition models to bilingual handwritten data, script-specific vocabulary limitations, handwriting variability, and limited annotated datasets, thereby motivating the proposed \textbf{DANCE-TrOCR} architecture.
+
+\subsection{Major Contributions}
+The major contributions of the proposed work are as follows:
+\begin{enumerate}
+    \item \textbf{Dataset Creation and Compilation:} Creation and compilation of a diverse handwritten dataset named \textbf{HA-117}, incorporating a wide range of handwriting styles in English and Hindi.
+    \item \textbf{Two-Stage Modular Architecture:} Detection of Regions of Interest (ROI) using the YOLOv11 architecture ($94.0\%$ accuracy) and development of a Dual-Attention Network with Character-level Enhanced OCR (DANCE-TrOCR) model for precise handwritten text extraction.
+    \item \textbf{Architectural Innovations:} Introduction of selective dual-unfreezing of encoder and decoder layers, dynamic character-level vocabulary expansion with statistically consistent embedding initialization, and a heavy data augmentation pipeline.
+    \item \textbf{Benchmarking and Validation:} Comprehensive performance comparison of the proposed model with existing handwritten text recognition models to validate the efficacy of the approach, achieving \textbf{4.8\% CER} and \textbf{9.2\% WER}.
+\end{enumerate}
+
+% =========================================================================
+% SECTION 2: PROPOSED METHODOLOGY
+% =========================================================================
+\section{Proposed Methodology: DANCE-TrOCR}
+
+The proposed DANCE-TrOCR architecture is developed by fine-tuning the base TrOCR model to address the specific challenges associated with bilingual handwritten text recognition. The methodology introduces three principal modifications to the conventional fine-tuning strategy: selective dual-unfreezing of the encoder and decoder, dynamic character-level vocabulary expansion, and a heavy data augmentation pipeline. These modifications are intended to improve visual adaptation to handwriting variations, provide adequate vocabulary coverage for bilingual scripts, and improve model generalization under degraded document conditions.
+
+\subsection{Dataset Creation and Compilation (HA-117)}
+The dataset used in this study, referred to as \textbf{HA-117}, consists of a diverse collection of handwriting styles covering versatile fonts. To collect the dataset, a form was first developed containing the details required during the requisition of college hostel accommodation. The form included the student's Name, University Register Number, Department, Year of Study, Mail ID, Contact Number, and Residential Address, along with the details of the Parent/Guardian. This provided a comprehensive combination of alphabets, numbers, and special symbols, as illustrated in Figure~\ref{fig:dataset_sample}.
+
+% -------------------------------------------------------------------------
+% FIGURE 2: HA-117 Dataset Sample Form (Replace with your image)
+% -------------------------------------------------------------------------
+\begin{figure}[t]
+    \centering
+    % <<< REPLACE 'images/figure2.png' WITH YOUR DATASET FORM IMAGE >>>
+    \includegraphics[width=\linewidth]{images/figure2.png}
+    \caption{Sample scanned bilingual hostel accommodation requisition form from the HA-117 dataset illustrating diverse handwriting styles and field layouts.}
+    \label{fig:dataset_sample}
+\end{figure}
+
+The forms were then filled by the team using different handwriting styles, with each style varying from the others and including respective signatures. To further introduce real-world variations, the completed forms were scanned using multiple smartphones. This resulted in natural variations in image quality, brightness, and scanning angles, with an average image resolution of $640 \times 640$ pixels per field. 
+
+To improve robustness, minimal data cleaning and bounding box annotations were carried out. Bounding boxes were manually drawn around the regions of interest containing handwritten text. Since annotation quality significantly impacts model performance, an iterative refinement process was followed. Particular attention was given to cases where bounding boxes had incorrectly merged adjacent fields (such as Contact Number and Email ID), which were carefully separated to maintain distinct bounding boxes.
+
+\subsection{YOLOv11 Text Detection Module}
+The proposed system implements a two-stage pipeline OCR architecture specifically designed for the extraction and digitization of handwritten information from hostel accommodation forms (HA-117) and other official documents. The architecture consists of two sequential modules: the \textit{Text Detection Module} (Finder) and the \textit{Text Recognition Module} (Transcriber).
+
+In the first stage, a custom-trained YOLOv11 model is employed to identify and localize handwritten text regions within the input document:
+\begin{equation}
+    I_{\text{YOLOv11}} = I_{\text{Backbone}} + I_{\text{Neck}} + I_{\text{Head}}
+\end{equation}
+A confidence threshold is applied to eliminate low-confidence predictions. The retained bounding boxes are mapped to the original document coordinates in the format $[x_1, y_1, x_2, y_2]$, defining the spatial boundaries of each detected text region. Using these coordinates, individual handwritten regions are cropped from the original high-resolution image without processing the complete document through the recognition model.
+
+The extracted text regions are then forwarded to the DANCE-TrOCR recognition module, where the localized handwritten content is converted into machine-readable text. Thus, YOLOv11 performs the text localization, while DANCE-TrOCR performs the handwritten text recognition.
+
+\subsection{Selective Dual-Unfreezing Strategy}
+In conventional transfer learning, most of the pre-trained TrOCR parameters are retained in their original state, with only a limited portion of the decoder being fine-tuned. Although this approach preserves knowledge learned from large-scale pre-training, the visual representations may not adequately capture stroke characteristics and structural variations present in handwritten documents.
+
+DANCE-TrOCR therefore introduces a selective dual-unfreezing strategy, in which trainable parameters are enabled in both the visual encoder and the language decoder. The TrOCR architecture consists of a 24-layer Vision Transformer (ViT) encoder and a 12-layer RoBERTa decoder. Instead of keeping the complete encoder frozen, the final four layers of the ViT encoder ($L_{21}$ to $L_{24}$) and final four layers of the RoBERTa decoder ($L_9$ to $L_{12}$) are simultaneously unfrozen during the fine-tuning process.
+
+The deeper encoder layers contain task-relevant visual representations and can therefore adapt to characteristics such as stroke width, writing style, character shape, spacing, and local distortions present in the targeted handwritten texts. At the same time, unfreezing the final decoder layers enables the language model to adapt its sequence generation process to the linguistic characteristics of the bilingual dataset. Thus, the dual-unfreezing strategy establishes adaptation at both stages:
+\begin{equation*}
+    \text{Handwritten Image} \rightarrow \text{Visual Feature Adaptation} \rightarrow \text{Sequence Representation} \rightarrow \text{Text Generation}
+\end{equation*}
+
+\subsection{Dynamic Character-Level Token Expansion}
+The second component addresses vocabulary limitations associated with bilingual handwritten text recognition. The base TrOCR tokenizer is primarily optimized for English text. When Devanagari characters are encountered, inadequate vocabulary coverage results in token fragmentation or out-of-vocabulary assignments.
+
+To overcome this, DANCE-TrOCR performs a character-level analysis of the available bilingual text data before fine-tuning. The complete dataset is examined to identify the unique characters occurring in the target bilingual data, which are then explicitly incorporated into the tokenizer's vocabulary:
+\begin{equation*}
+    \text{Training Corpus} \rightarrow \text{Character Extraction} \rightarrow \text{Unique Identification} \rightarrow \text{Vocabulary Expansion} \rightarrow \text{Embedding Initialization}
+\end{equation*}
+Rather than assigning arbitrary embedding values, the new token embeddings are initialized using a multivariate normal distribution based on the mean $\boldsymbol{\mu}_{\text{base}}$ and covariance $\boldsymbol{\Sigma}_{\text{base}}$ of the existing English token embeddings:
+\begin{equation}
+    \mathbf{e}_{\text{new}} \sim \mathcal{N}(\boldsymbol{\mu}_{\text{base}}, \boldsymbol{\Sigma}_{\text{base}})
+\end{equation}
+This initialization provides a statistically consistent starting point for the newly introduced representations while preserving the characteristics of the pre-trained embedding space.
+
+\subsection{Heavy Augmentation Pipeline}
+Limited availability of annotated handwritten data can result in overfitting. To improve the robustness of DANCE-TrOCR, a heavy augmentation pipeline is incorporated into the preprocessing stage, exposing the model to controlled variations while retaining semantic textual information:
+\begin{itemize}
+    \item \textbf{Elastic Distortion:} Introduces local geometric deformation in handwritten strokes ($\alpha=12, \sigma=3$).
+    \item \textbf{Perspective Transformation:} Simulates changes caused by document orientation, camera angle, or non-uniform scanning (max warp $0.04$).
+    \item \textbf{Gaussian Blur:} Represents loss of sharpness and reduced image quality during image acquisition ($\text{radius} \in [0.3, 1.5]$).
+    \item \textbf{Noise Injection:} Introduces variations resembling scanner noise and background textures ($\pm 25$).
+    \item \textbf{Random Erasing:} Randomly removes small portions of the image to improve robustness against partially obscured or degraded handwritten regions.
+\end{itemize}
+The complete augmentation sequence is expressed as:
+\begin{equation*}
+    \text{Image} \rightarrow \text{Geometric Distortion} \rightarrow \text{Perspective Warp} \rightarrow \text{Blur/Noise} \rightarrow \text{Random Erasing}
+\end{equation}
+
+% =========================================================================
+% SECTION 3: RESULTS AND DISCUSSION
+% =========================================================================
+\section{Results and Discussion}
+
+A two-stage OCR-based handwritten text detection and recognition system was assessed using the \textbf{HA-117} dataset consisting of scanned college hostel accommodation requisition forms in English and Hindi. The system extracts handwritten entries from fields including Student Name, Register Number, Department/Academic Year, Date of Birth, Blood Group, Gender, Medical Conditions, Contact Number, Residential Address, Parent/Guardian details, Occupation, Native State, Payment Details, and Signatures.
+
+In the text boundary detection step for HA-117 forms, the YOLOv11 model accurately located handwritten areas across all sections, handling varying character spacings, arrangements, and writing styles, as shown in Figure~\ref{fig:detected_rois}. Even with background disturbances such as printed form lines, shadows, or scanning noise, the detector remained robust. Trained on custom annotations, YOLOv11 reached a detection accuracy of \textbf{94.0\%}. The training incorporated Classification Loss, Confidence Loss, and Bounding Box Loss utilizing Complete Intersection over Union (CIoU) and Distribution Focal Loss (DFL):
+\begin{equation}
+    \mathcal{L}_{\text{det}} = \lambda_{\text{cls}} \mathcal{L}_{\text{cls}} + \lambda_{\text{box}} \mathcal{L}_{\text{CIoU}} + \lambda_{\text{dfl}} \mathcal{L}_{\text{DFL}}
+\end{equation}
+
+% -------------------------------------------------------------------------
+% FIGURE 3: YOLOv11 Detected ROIs / Bounding Box Outputs (Replace with your image)
+% -------------------------------------------------------------------------
+\begin{figure}[t]
+    \centering
+    % <<< REPLACE 'images/figure3.png' WITH YOUR DETECTED BOUNDING BOX IMAGE >>>
+    \includegraphics[width=\linewidth]{images/figure3.png}
+    \caption{YOLOv11 bounding-box text localization and region of interest (ROI) extraction across multiple handwritten fields on the HA-117 dataset.}
+    \label{fig:detected_rois}
+\end{figure}
+
+In the recognition stage, baseline experiments using existing pre-trained models produced approximately $50\%$ accuracy when applied to localized regions, frequently confusing handwritten entries such as \textit{``ANKIT YADAV.M''}. In contrast, the proposed DANCE-TrOCR architecture achieved superior recognition performance:
+\begin{itemize}
+    \item \textbf{Overall Error Rates:} Overall Character Error Rate (CER) of \textbf{4.8\%} and Word Error Rate (WER) of \textbf{9.2\%}.
+    \item \textbf{Bilingual Accuracy:} Recognition accuracies of \textbf{94.5\%} for English and \textbf{91.8\%} for Hindi.
+\end{itemize}
+
+\begin{table}[t]
+\centering
+\caption{Performance comparison of the proposed model/dataset with SOTA methods.}
+\label{tab:sota_comparison}
+\begin{tabular}{llcc}
+\toprule
+\textbf{Model} & \textbf{Dataset(s)} & \textbf{Accuracy / WRR} & \textbf{WER (\%)} \\
+\midrule
+Kausadikar et al.~\cite{kausadikar2025historic} (VLM) & Modi Script to Devanagari & 53.45\% & -- \\
+Nacar et al.~\cite{nacar2025sard} (Arabi OCR) & SARD (Arabic) & 74.65\% & -- \\
+Patel~\cite{mishra2023handwritten} (OCR Pipeline) & Invoices & 78.76\% & -- \\
+Sinha \& B. S.~\cite{sinha2025digitization} & General Data & 85.00\% & -- \\
+Kasuba et al.~\cite{kasuba2025platter} (PLATTER) & Indic Scripts & 85.67\% & -- \\
+\midrule
+\textbf{Proposed System} & \textbf{HA-117 (Bilingual)} & & \\
+-- \textit{YOLOv11 Detection} & Full HA-117 Form & \textbf{94.00\%} (Det.) & -- \\
+-- \textit{DANCE-TrOCR (English)} & HA-117 Crops (English) & \textbf{94.50\%} & \textbf{8.10\%} \\
+-- \textit{DANCE-TrOCR (Hindi)} & HA-117 Crops (Hindi) & \textbf{91.80\%} & \textbf{10.30\%} \\
+-- \textbf{DANCE-TrOCR (Overall)} & \textbf{HA-117 (Bilingual)} & \textbf{93.15\%} & \textbf{9.20\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+As presented in Table~\ref{tab:sota_comparison}, DANCE-TrOCR substantially outperforms prior methods, validating the joint contribution of dual unfreezing, character-level token expansion, and elastic augmentations.
+
+% =========================================================================
+% SECTION 4: CONCLUSION
+% =========================================================================
+\section{Conclusion}
+The proposed handwritten text detection and digitization system presents an effective approach for transforming handwritten information from physical documents, particularly hostel accommodation forms, into editable and machine-readable text. By integrating YOLOv11 for accurate localization of handwritten regions with the proposed DANCE-TrOCR architecture for text recognition, the system provides a robust and efficient framework for automated document digitization.
+
+The incorporation of a bounding-box-based sorting mechanism further improves structural organization and readability by arranging detected regions according to spatial coordinates. DANCE-TrOCR enhances recognition performance through selective dual-unfreezing, dynamic character-level token expansion, and a heavy augmentation pipeline, enabling superior adaptation to handwritten styles and bilingual text. The proposed approach demonstrates substantial improvements over traditional architectures, achieving an overall CER of \textbf{4.8\%} and WER of \textbf{9.2\%}, with recognition accuracies of \textbf{94.5\%} for English and \textbf{91.8\%} for Hindi.

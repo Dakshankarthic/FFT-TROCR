@@ -1,0 +1,65 @@
+================================================================================
+DANCE-TrOCR Project & Paper Update Log
+Logged at: 2026-12-10 13:59:34 +05:30
+================================================================================
+
+1. UPDATED PAPER FILES SAVED TO WORKSPACE (d:\FFT-TROCR)
+--------------------------------------------------------------------------------
+- PDF:
+  Source:      C:\Users\DK11\Downloads\DANCE_TrOCR__Dual_Attention_Network_with_Character_Level_Enhanced_OCR_for_Bilingual_Indic_Handwritten_Text_Recognition.pdf
+  Destination: d:\FFT-TROCR\DANCE_TrOCR__Dual_Attention_Network_with_Character_Level_Enhanced_OCR_for_Bilingual_Indic_Handwritten_Text_Recognition.pdf
+  Size:        9,257,373 bytes
+  Modified:    2026-12-10 13:58:45
+
+- ZIP (LaTeX Source & Assets):
+  Source:      C:\Users\DK11\Downloads\DANCE_TrOCR__Dual_Attention_Network_with_Character_Level_Enhanced_OCR_for_Bilingual_Indic_Handwritten_Text_Recognition.zip
+  Destination: d:\FFT-TROCR\DANCE_TrOCR__Dual_Attention_Network_with_Character_Level_Enhanced_OCR_for_Bilingual_Indic_Handwritten_Text_Recognition.zip
+  Size:        14,683,477 bytes
+  Modified:    2026-12-10 13:58:40
+
+2. ZIP COMPARISON vs. PREVIOUS ARCHIVE
+   (DANCE_TrOCR__Dual_Attention_Network_with_Character_Level_Enhanced_OCR_for_Bilingual_Indic_Handwritten_Text_Recognition__Copy_.zip)
+--------------------------------------------------------------------------------
+Total entries in updated ZIP: 49
+
+Added files (3):
+  + Orig.png
+  + ocr archi.png
+  + ocr nik json.png
+
+Removed files (1):
+  - Untitled Diagram-Page-1.drawio.png
+
+Modified files (size changed) (5):
+  * ICVGIP-Latex-Template.tex
+  * Original1.png
+  * Output1.png
+  * hindi yolo.png
+  * scanned hindi.png
+
+3. RECENT GIT COMMITS
+--------------------------------------------------------------------------------
+93f2e38 Update README and push project files
+83ad816 Draft final methodology paper and comparison
+729655b Add DANCE-TrOCR inference script and update gitignore
+99380ad Implement DANCE-TrOCR training script with Heavy Augmentation
+ee7af7b Add PaddleOCR and Gemini slow auto-labeling scripts
+6266f4b first commit
+
+4. CURRENT GIT WORKING TREE STATUS (git status --short)
+--------------------------------------------------------------------------------
+ M evaluate_dance.py
+ M fast_hindi_inference.py
+?? "Bilingual Handwritten Text Recognition for English and Hindi Forms Using Adaptive TrOCR _ OpenReview.pdf"
+?? DANCE_TrOCR_10_Data_Augmentations.docx
+?? DANCE_TrOCR__Dual_Attention_Network_with_Character_Level_Enhanced_OCR_for_Bilingual_Indic_Handwritten_Text_Recognition.pdf
+?? ICVGIP_2026_Clean_Working/
+?? generate_docx_augmentations.py
+?? icvgip2025_template/
+?? icvgip2026_clean/
+?? icvgip2026_template/
+?? "icvgip26- review comments-roomi-bilingual HW doc- uma.docx"
+?? main.drawio.png
+?? output/
+?? paper_acm.tex
+?? zip_staging/

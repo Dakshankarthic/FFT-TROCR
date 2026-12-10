@@ -104,18 +104,24 @@ def evaluate_model(model, processor, dataset, model_name, use_beam=False):
     cer = cer_metric.compute(predictions=preds, references=refs)
     wer = wer_metric.compute(predictions=preds, references=refs)
     
+    crr = round((1 - cer) * 100, 2)
+    wrr = round((1 - wer) * 100, 2)
+    overall_acc = round((crr + wrr) / 2, 2)
+    
     results = {
         "Model": model_name,
         "CER (%)": round(cer * 100, 2),
         "WER (%)": round(wer * 100, 2),
-        "CRR (%)": round((1 - cer) * 100, 2),
-        "WRR (%)": round((1 - wer) * 100, 2),
+        "CRR (%)": crr,
+        "WRR (%)": wrr,
+        "Overall Accuracy (%)": overall_acc,
     }
     
     print(f"  CER: {results['CER (%)']:.2f}%")
     print(f"  WER: {results['WER (%)']:.2f}%")
     print(f"  CRR: {results['CRR (%)']:.2f}%")
     print(f"  WRR: {results['WRR (%)']:.2f}%")
+    print(f"  Overall Accuracy: {results['Overall Accuracy (%)']:.2f}%")
     
     # Show some sample predictions
     print(f"\n  Sample Predictions:")
@@ -203,15 +209,18 @@ try:
     cer_easy = cer_metric.compute(predictions=preds_easy, references=refs_easy)
     wer_easy = wer_metric.compute(predictions=preds_easy, references=refs_easy)
     
+    crr_easy = round((1 - cer_easy) * 100, 2)
+    wrr_easy = round((1 - wer_easy) * 100, 2)
     results_easy = {
         "Model": "EasyOCR (en+hi)",
         "CER (%)": round(cer_easy * 100, 2),
         "WER (%)": round(wer_easy * 100, 2),
-        "CRR (%)": round((1 - cer_easy) * 100, 2),
-        "WRR (%)": round((1 - wer_easy) * 100, 2),
+        "CRR (%)": crr_easy,
+        "WRR (%)": wrr_easy,
+        "Overall Accuracy (%)": round((crr_easy + wrr_easy) / 2, 2),
     }
     all_results.append(results_easy)
-    print(f"  CER: {results_easy['CER (%)']:.2f}%, WER: {results_easy['WER (%)']:.2f}%")
+    print(f"  CER: {results_easy['CER (%)']:.2f}%, WER: {results_easy['WER (%)']:.2f}%, Overall Acc: {results_easy['Overall Accuracy (%)']:.2f}%")
     
     del reader
 except Exception as e:
