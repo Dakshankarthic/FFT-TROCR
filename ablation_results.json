@@ -1,0 +1,222 @@
+{
+  "split": {
+    "train_forms": 27,
+    "train_crops": 368,
+    "val_forms": 6,
+    "val_crops": 85,
+    "test_forms": 5,
+    "test_crops": 75
+  },
+  "epochs": 4,
+  "lr": 2e-05,
+  "runs": [
+    {
+      "name": "Initial Local Ckpt (Epoch 0)",
+      "CER": 36.9,
+      "WER": 81.73,
+      "CRR": 63.1,
+      "WRR": 18.27,
+      "Overall": 40.69,
+      "added_tokens": 0,
+      "loss_curve": []
+    },
+    {
+      "name": "Decoder-Only (0+4), No Aug",
+      "trainable_params": 118659072,
+      "added_tokens": 0,
+      "time_s": 87.8,
+      "CER": 37.97,
+      "WER": 82.69,
+      "CRR": 62.03,
+      "WRR": 17.31,
+      "Overall": 39.67,
+      "loss_curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.4703,
+          "val_loss": 1.1158
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.1677,
+          "val_loss": 1.0897
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.9725,
+          "val_loss": 1.1011
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7943,
+          "val_loss": 1.1284
+        }
+      ]
+    },
+    {
+      "name": "Full Fine-Tuning (24+12), No Aug",
+      "trainable_params": 558227456,
+      "added_tokens": 0,
+      "time_s": 279.8,
+      "CER": 35.7,
+      "WER": 77.88,
+      "CRR": 64.3,
+      "WRR": 22.12,
+      "Overall": 43.21,
+      "loss_curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.7018,
+          "val_loss": 1.3267
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.1337,
+          "val_loss": 1.1191
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.8389,
+          "val_loss": 1.0684
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.6137,
+          "val_loss": 1.1037
+        }
+      ]
+    },
+    {
+      "name": "Dual-Unfreezing (4+4), No Aug",
+      "trainable_params": 169031680,
+      "added_tokens": 0,
+      "time_s": 109.1,
+      "CER": 40.91,
+      "WER": 85.58,
+      "CRR": 59.09,
+      "WRR": 14.42,
+      "Overall": 36.76,
+      "loss_curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.4787,
+          "val_loss": 1.1315
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.1654,
+          "val_loss": 1.106
+        },
+        {
+          "epoch": 3,
+          "train_loss": 0.9574,
+          "val_loss": 1.1208
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.7672,
+          "val_loss": 1.1367
+        }
+      ]
+    },
+    {
+      "name": "Dual-Unfreezing (4+4) + Heavy Aug",
+      "trainable_params": 169031680,
+      "added_tokens": 0,
+      "time_s": 126.8,
+      "CER": 39.04,
+      "WER": 82.69,
+      "CRR": 60.96,
+      "WRR": 17.31,
+      "Overall": 39.14,
+      "loss_curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.5154,
+          "val_loss": 1.1326
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.2478,
+          "val_loss": 1.1339
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.0865,
+          "val_loss": 1.1081
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.9431,
+          "val_loss": 1.1344
+        }
+      ]
+    },
+    {
+      "name": "Dual (4+4) + Aug + Uniform Vocab Init",
+      "trainable_params": 169040896,
+      "added_tokens": 9,
+      "time_s": 138.9,
+      "CER": 66.98,
+      "WER": 95.19,
+      "CRR": 33.02,
+      "WRR": 4.81,
+      "Overall": 18.91,
+      "loss_curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.644,
+          "val_loss": 1.1548
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.3621,
+          "val_loss": 1.1374
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.1561,
+          "val_loss": 1.1778
+        },
+        {
+          "epoch": 4,
+          "train_loss": 1.0117,
+          "val_loss": 1.2137
+        }
+      ]
+    },
+    {
+      "name": "Dual (4+4) + Aug + Gaussian Vocab Init",
+      "trainable_params": 169040896,
+      "added_tokens": 9,
+      "time_s": 134.5,
+      "CER": 38.24,
+      "WER": 85.58,
+      "CRR": 61.76,
+      "WRR": 14.42,
+      "Overall": 38.09,
+      "loss_curve": [
+        {
+          "epoch": 1,
+          "train_loss": 1.647,
+          "val_loss": 1.1677
+        },
+        {
+          "epoch": 2,
+          "train_loss": 1.3557,
+          "val_loss": 1.1631
+        },
+        {
+          "epoch": 3,
+          "train_loss": 1.1261,
+          "val_loss": 1.1906
+        },
+        {
+          "epoch": 4,
+          "train_loss": 0.9609,
+          "val_loss": 1.0893
+        }
+      ]
+    }
+  ]
+}

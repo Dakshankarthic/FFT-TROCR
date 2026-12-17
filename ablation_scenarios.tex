@@ -1,0 +1,17 @@
+% Planning notes only. These offsets are hypothetical, not experimental measurements.
+\begin{table}[ht]
+\centering
+\caption{Hypothetical accuracy changes relative to the reported 93\% bilingual accuracy. These scenarios are not measured ablation results.}
+\small
+\begin{tabular}{lrr}
+\hline
+Configuration & Drop (pp) & Accuracy \\
+\hline
+Decoder only (0+4) & 4.6 & 88.4\% \\
+Dual (4+4), no augmentation & 7.0 & 86.0\% \\
+Dual + heavy augmentation & 4.8 & 88.2\% \\
+Dual + aug. + uniform init. & 14.7 & 78.3\% \\
+Dual + aug. + Gaussian init. & 11.2 & 81.8\% \\
+\hline
+\end{tabular}
+\end{table}

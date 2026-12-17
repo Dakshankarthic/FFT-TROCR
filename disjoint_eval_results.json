@@ -1,0 +1,26 @@
+{
+  "DANCE-TrOCR (beam=5)": {
+    "CER": 50.17,
+    "WER": 93.33,
+    "CRR": 49.83,
+    "WRR": 6.67,
+    "Overall": 28.25,
+    "sec_per_crop": 0.463
+  },
+  "DANCE-TrOCR (greedy)": {
+    "CER": 57.27,
+    "WER": 91.67,
+    "CRR": 42.73,
+    "WRR": 8.33,
+    "Overall": 25.53,
+    "sec_per_crop": 0.372
+  },
+  "EasyOCR (en+hi)": {
+    "CER": 102.14,
+    "WER": 185.0,
+    "CRR": -2.14,
+    "WRR": -85.0,
+    "Overall": -43.57,
+    "sec_per_crop": 0.073
+  }
+}

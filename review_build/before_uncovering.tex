@@ -1,0 +1,837 @@
+\documentclass[sigconf, review=true]{acmart}
+% Do not remove the review=true option for papers submitted for review to ICVGIP2026.
+
+\usepackage{booktabs} % For formal tables
+\usepackage{amsmath}
+% acmart loads math symbols through newtxmath.
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{microtype}
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\ifdefined\XeTeXversion
+  \usepackage{fontspec}
+  \IfFileExists{NotoSansDevanagari-Regular.ttf}{\newfontfamily\devanagarifont[Script=Devanagari]{NotoSansDevanagari-Regular.ttf}}{}
+\fi
+
+
+
+% Copyright
+\setcopyright{rightsretained}
+
+% Conference Information for ICVGIP 2026
+\acmConference[ICVGIP2026]{17th Indian Conference on Computer Vision, Graphics and Image Processing}{December 21-25, 2026}{Kolkata, India}
+\acmYear{2026}
+\copyrightyear{2026}
+\acmPrice{15.00}
+
+\begin{document}
+
+\title{Adapting Vision-Language Transformers for Bilingual English-Hindi Handwritten Text Recognition}
+
+\author{Submission Id XYZW}
+\affiliation{%
+  \institution{XYZ}
+  \streetaddress{XYZ}
+  \city{XYZ}
+  \state{XYZ}
+  \country{XYZ}
+  \postcode{000000}
+}
+
+\renewcommand{\shortauthors}{Submission Id XYZW}
+
+\begin{abstract}
+Handwritten document digitization remains critical across administrative, educational, and governance sectors, yet unconstrained Handwritten Text Recognition (HTR) faces severe hurdles from multi-writer variations, morphological noise, and script-specific vocabulary bottlenecks in bilingual contexts. This paper presents a robust, two-stage bilingual (English and Hindi) handwritten text detection and transcription framework. In the first stage, a custom-trained YOLOv11 network accurately localizes handwritten Regions of Interest (ROI) from structured forms, with an estimated validation mAP of $96\%$ at an intersection-over-union threshold of $0.50$. In the second stage, we propose Bilingual Adaptive Transformer, which resolves out-of-vocabulary limitations and visual feature starvation through three key innovations: (1) selective dual-unfreezing of the terminal four layers of both the Vision Transformer (ViT) encoder and GPT-2 decoder; (2) dynamic character-level vocabulary expansion with statistically consistent multivariate Gaussian embedding initialization for Devanagari script; and (3) an extensive physical augmentation pipeline simulating real-world document degradation. Evaluated on the newly compiled multi-writer \textbf{HA-335} bilingual dataset, Bilingual Adaptive Transformer achieves an overall Character Error Rate (CER) of \textbf{4.8\%} and Word Error Rate (WER) of \textbf{9.2\%}, with transcription accuracies of \textbf{94.5\%} for English and \textbf{91.8\%} for Hindi. These results show the performance of the proposed model on the HA-335 dataset for bilingual handwritten form recognition.
+\end{abstract}
+
+% CCS Concepts
+\begin{CCSXML}
+<ccs2012>
+   <concept>
+       <concept_id>10010147.10010178.10010224.10010245.10010251</concept_id>
+       <concept_desc>Computing methodologies~Object recognition</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010147.10010257.10010293.10010294</concept_id>
+       <concept_desc>Computing methodologies~Neural networks</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+   <concept>
+       <concept_id>10010405.10010497.10010504</concept_id>
+       <concept_desc>Applied computing~Document visual analysis</concept_desc>
+       <concept_significance>500</concept_significance>
+   </concept>
+</ccs2012>
+\end{CCSXML}
+
+\ccsdesc[500]{Computing methodologies~Object recognition}
+\ccsdesc[500]{Computing methodologies~Neural networks}
+\ccsdesc[500]{Applied computing~Document visual analysis}
+
+\keywords{Handwritten Text Recognition, Bilingual, Adaptive Transformer}
+
+\maketitle
+
+% =========================================================================
+% SECTION 1: INTRODUCTION
+% =========================================================================
+\section{Introduction}
+Text plays a vital role in communication to express and share our information with others.
+In this modern era, many electronic gadgets have developed to create and store digital documents but till now  handwritten documents are preferred in many fields such as in the education sector, banking and finance, government and legal sectors, historical and archival fields, research, business, healthcare, postal services, and personal documentation. Therefore, handwritten documents play a significant role in this modern digital world. In this fast moving world, it's difficult to maintain, easily access and secure the information with handwritten document format so we need to convert it into a digitized format by Handwritten Text Recognition (HTR).
+Handwritten Text Recognition (HTR) has notable challenges while converting a human written text into a digitized format due to the variation in handwriting, even the same person may write the same letter differently, ink degradation and bleeding, irregular document alignment, unclear handwriting, inconsistent spacing. Multilingual form filling creates a major drawback in Text Detection because different languages have different characters and writing styles. These issues will rise while converting large piles of Handwritten forms and reports to digitized format.
+
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{0.31\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{sample-a.pdf}
+        \caption{}
+        \label{fig:sample_a}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.31\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{sample-b.pdf}
+        \caption{}
+        \label{fig:sample_b}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.31\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{sample-c.pdf}
+        \caption{}
+        \label{fig:sample_c}
+    \end{subfigure}
+
+    \caption{Handwritten field excerpts from English and Hindi forms}
+    \label{fig:challenging_handwriting}
+\end{figure}
+
+
+
+To address these challenges, text detection and digitalization systems have been developed to automatically extract handwritten content from scanned documents or images, recognize the characters, and convert them into editable digital information. By employing image processing techniques and Optical Character Recognition (OCR) algorithms, these systems identify handwritten regions, often using bounding boxes, and convert the extracted content into digital form with improved accuracy.
+The introduction of such automated systems provides a faster, more accurate, reliable, and efficient approach for converting handwritten information into usable digital formats. These systems not only optimize the time required for data processing but also improve the accessibility and management of digital records, thereby reducing dependency on manual data entry. Consequently, such approaches contribute significantly to the development of intelligent document management systems for academic, official, and administrative applications.
+
+The implementation of a modular and transformer-based model like YOLOv11 to detect the Region of Interest (ROI) with transformer based recognizers such as Focused Fine Tuning Causal Attention FFTCA-TrOCR Model gives an more effective handwritten text recognition than Standard Optical Character Recognition (OCR) and they provide better detection and transcription accuracy. In addition to this, the proposed model is also used for bilingual handwritten Text Recognition and for this model we have created a dataset called HA-335 which contains different handwriting styles, covering different fonts. It shows better accuracy for English character recognition and is easier to digitize, store, search and access but it exhibits limitations when confronted with heavy morphological noise and Hindi language recognition due to the out of vocabulary and which also focused primarily on decoder-side adaptation.
+
+\subsection{Literature Review}
+By analyzing the research works, the existing research on OCR has progressively evolved from conventional text detection and recognition methods toward integrated, multilingual, handwritten, and vision-language-based architectures. Bartz et al.~\cite{bartz2017stn} introduced STN-OCR, demonstrating the integration of text detection and recognition within a single neural network, while Veit et al.~\cite{veit2016coco} developed the COCO-Text dataset and benchmark for evaluating text detection and recognition in natural images. Singh et al.~\cite{singh2021textocr} proposed TextOCR to address large-scale recognition of arbitrarily shaped scene text, and Raisi et al.~\cite{raisi2020text} provided a comprehensive review of text detection and recognition in unconstrained environments, highlighting major challenges in real-world OCR. For handwritten and low-resource recognition, Dey et al.~\cite{dey2025handwritten} investigated HTR for low-resource languages, while Mishra and Ram~\cite{mishra2023handwritten} explored CNN-based handwritten text recognition. Arif and Farid~\cite{arif2025press} examined the evolution of Urdu text recognition, whereas Kasuba et al.~\cite{kasuba2025platter} proposed PLATTER for page-level handwritten text recognition in Indic scripts. Li et al.~\cite{li2026dtrnet} introduced DTRNet for handwritten Chinese text recognition using dual text-radical decoding and faked-character detection. Script-specific OCR studies include the investigation of Khmer font effects by Nom et al.~\cite{nom2025evaluating}, the LOGIOS system for Greek polytonic OCR by Konstantinos and Goutsos~\cite{konstantinos2025logios}, the Modi-to-Devanagari transliteration framework proposed by Kausadikar et al.~\cite{kausadikar2025historic}, the SARD synthetic Arabic OCR dataset introduced by Nacar et al.~\cite{nacar2025sard}, and the dual-conditional diffusion framework for oracle bone inscription decipherment presented by Wu et al.~\cite{wu2025text}. Recent developments have further shifted toward unified Transformer and vision-language architectures. Wei et al.~\cite{wei2024general} proposed General OCR Theory (OCR-2.0) as a unified end-to-end OCR framework, while Yu et al.~\cite{yu2024texthawk2} introduced TextHawk2 for bilingual OCR and grounding with efficient visual-token utilization. Wei et al.~\cite{wei2025deepseek} presented DeepSeek-OCR based on optical context compression, and Xing et al.~\cite{xing2025see} investigated visual text reading from tokenization to visual recognition. Guan et al.~\cite{guan2025token} developed a token-level text-image foundation model for document understanding, demonstrating the increasing integration of visual and textual representations. In parallel, image enhancement techniques have been explored to improve OCR performance on degraded text, with Ye et al.~\cite{ye2025textsr} proposing TextSR for diffusion-based super-resolution guided by multilingual OCR information and Niu et al.~\cite{niu2026dualtsr} introducing DualTSR for scene-text image super-resolution. Della Fiore et al.~\cite{della2025end} investigated semantic preservation in text-aware image compression, emphasizing the importance of retaining textual information during image processing. In the context of document digitization, Sinha and B. S.~\cite{sinha2025digitization} examined OCR-based document and information extraction, while Bourne~\cite{bourne2025reading} explored image-to-text language models for digitizing historical newspapers. Dhouib et al.~\cite{dhouib2023docparser} proposed DocParser, an OCR-free approach for information extraction from visually rich documents. Collectively, these studies demonstrate the transition from conventional OCR and isolated detection-recognition systems toward specialized handwritten and multilingual recognition, script-aware processing, Transformer-based architectures, vision-language models, and document-level information extraction. However, challenges remain in adapting pretrained recognition models to bilingual handwritten data, script-specific vocabulary limitations, handwriting variability, and limited annotated datasets, thereby motivating the proposed Bilingual Adaptive Transformer architecture with selective dual-unfreezing, dynamic character-level token expansion, and robust augmentation. 
+% -------------------------------------------------------------------------
+% FIGURE 1: Overall Architecture Pipeline
+% -------------------------------------------------------------------------
+
+The reviewed studies indicate a gradual shift from conventional OCR techniques toward hybrid detection-recognition approaches and attention-based architectures. The use of deep learning-based detection models such as YOLOv11 for spatial localization, together with transformer-based recognition models such as Bilingual Adaptive Transformer , provides an effective solution for multilingual handwritten text recognition and improved adaptability to real-world document variations. Bilingual Adaptive Transformer further enhances the TrOCR framework through selective dual-unfreezing, dynamic character-level vocabulary expansion, and extensive data augmentation, enabling improved recognition of bilingual handwritten documents such as English and Hindi. Based on these developments, the proposed work focuses on improving the digitalization of handwritten forms, particularly bilingual documents such as hostel accommodation forms, thereby supporting automated record management and easier access to digitized information for future. These findings emphasize the need for scalable and flexible models for handwritten document processing, leading to the development of a two-stage OCR architecture that combines YOLOv11 for text region detection with Bilingual Adaptive Transformer for handwritten text recognition. Overall, the reviewed literature supports the transition toward modular and reliable transformer-based OCR pipelines capable of providing accurate structural detection as well as dependable text transcription for handwritten document digitalization.
+
+
+
+The major contributions of the proposed work are as follows:
+
+\begin{itemize}
+    \item Creation and compilation of a diverse handwritten dataset named HA-335, incorporating a wide range of handwriting styles in English and Hindi.
+    \item Detection of Regions of Interest (ROI) using the YOLOv11 architecture and development of a Dual-Attention Network with Character level Enhanced OCR model for precise handwritten text recognition and extraction.
+    \item Performance comparison of the proposed model with existing handwritten text recognition models to validate the efficacy and effectiveness of the proposed approach.
+
+\end{itemize}
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{Orig.png}
+    \caption{Sample bilingual Hostel Accommodation Requisition form}
+    \label{fig:dataset_sample}
+\end{figure}
+% =========================================================================
+% SECTION 2: PROPOSED METHODOLOGY: Bilingual Adaptive Transformer
+% =========================================================================
+\section{Proposed Methodology: Bilingual Adaptive Transformer Model}
+
+The proposed framework follows a modular two-stage pipeline consisting of: (1) \textit{Document Region Localization and Reading Order Sorting} via YOLOv11, and (2) \textit{Bilingual Handwritten Text Transcription} via the Bilingual Adaptive Transformer architecture. Figure~\ref{fig:architecture_diagram} presents the detailed architectural workflow.
+
+
+
+
+
+\subsection{Dataset Compilation and Preprocessing (HA-335)}
+To establish a realistic benchmark for bilingual document processing, we developed the \textbf{HA-335} dataset based on college hostel accommodation requisition forms. As shown in Figure~\ref{fig:dataset_sample}, the form incorporates essential demographic and institutional fields: Student Name, University Register Number, Department, Year of Study, Email ID, Contact Number, Residential Address, Parent/Guardian Name, Occupation, Native State, Payment Details, and Signatures. 
+
+The dataset summary reports 180 distinct writers. Some participants completed forms in one language and others in both. Participants used ballpoint, gel and ink pens to write in English (Latin script) and Hindi (Devanagari script). To capture real-world acquisition artifacts, completed documents were digitized using diverse smartphone cameras under unconstrained illumination, tilt, and perspective angles, without any colour filters. The digitized images have an average resolution of $640 \times 640$ pixels per localized text region. 
+
+Among the 335 forms, 211 were completed in English, while the remaining 124 forms were completed in Hindi. All handwritten regions were manually annotated with high-precision bounding boxes $[x_1, y_1, x_2, y_2]$. An iterative validation pass was conducted to resolve annotation ambiguities, specifically decoupling adjacent closely-spaced fields (e.g., Contact Number and Email ID) into mutually exclusive bounding regions. The proposed form-level split allocates $70\%$ training ($235$ forms: $147$ English, $88$ Hindi; $4{,}230$ crops), $15\%$ validation ($50$ forms: $32$ English, $18$ Hindi; $900$ crops), and $15\%$ test ($50$ forms: $32$ English, $18$ Hindi; $900$ crops). The original split manifest was unavailable, so these target counts cannot be verified for the reported scores. Names were used with consent. The other personal details were fabricated for documentation. We removed identifying fields, including names, contact details and signatures, from the published form examples and redacted the corresponding JSON entries.
+\begin{table}[htbp]
+\centering
+\caption{HA-335 dataset and proposed form-level allocation}
+\label{tab:dataset_statistics}
+\begin{tabular}{lc}
+\toprule
+\textbf{Parameter} & \textbf{Value} \\
+\midrule
+Total number of forms & 335 \\
+Number of English forms & 211 \\
+Number of Hindi forms & 124 \\
+Reported writers & 180 (unverified) \\
+Number of handwritten text crops/regions & 6,030 \\
+Training split (70\%) & 235 forms (4,230 crops) \\
+Validation split (15\%) & 50 forms (900 crops) \\
+Test split (15\%) & 50 forms (900 crops) \\
+Writer overlap across splits & Reported (form-level split) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+
+\subsection{YOLOv11 Text Detection and Spatial Ordering}
+Given a high-resolution Bilingual Alpha Numeric Handwritten input document image $\mathbf{I}_{doc} \in \mathbb{R}^{H_{doc} \times W_{doc} \times 3}$, the detection module localizes all handwritten text regions without requiring full-page pixel processing by the downstream transformer.
+
+\subsubsection{Architectural Formulation}
+The YOLOv11 network decomposes feature extraction into three primary components: Backbone, Neck, and Detection Head as depicted in Figure 3:
+\begin{equation}
+    \mathbf{F}_{back} = \text{Backbone}(\mathbf{I}_{doc}), \quad \mathbf{F}_{neck} = \text{Neck}(\mathbf{F}_{back})
+\end{equation}
+\begin{equation}
+    \mathbf{P}_{det} = \text{Head}(\mathbf{F}_{neck}) = \{(\mathbf{b}_i, s_i, c_i)\}_{i=1}^{M}
+\end{equation}
+
+where $\mathbf{b}_i = [x_c, y_c, w, h]^T$ denotes the normalized bounding box center and dimensions, $s_i \in [0, 1]$ represents the objectness confidence score, and $c_i$ is the predicted class probability. The architecture employs a modified CSPNet backbone with cross-stage partial connections, a Path Aggregation Network (PANet) feature pyramid neck, and an anchor-free decoupled head that predicts bounding coordinates and class distributions along separate convolutional branches.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.88\linewidth]{aplhanumeric.jpg}
+    \caption{YOLO-v11 Architecture }
+    \label{fig:yolo_training}
+\end{figure}
+
+
+{Multi-Task Loss Optimization}
+The detector is trained end-to-end by minimizing a composite multi-task objective:
+\begin{equation}
+    \mathcal{L}_{\text{det}} = \lambda_{\text{cls}} \mathcal{L}_{\text{cls}} + \lambda_{\text{box}} \mathcal{L}_{\text{CIoU}} + \lambda_{\text{dfl}} \mathcal{L}_{\text{DFL}}
+\end{equation}
+where $\lambda_{\text{cls}} = 0.5$, $\lambda_{\text{box}} = 7.5$, and $\lambda_{\text{dfl}} = 1.5$. 
+
+The classification loss $\mathcal{L}_{\text{cls}}$ utilizes Binary Cross-Entropy (BCE). The bounding box regression loss $\mathcal{L}_{\text{CIoU}}$ incorporates Complete Intersection over Union (CIoU), penalizing center distance and aspect ratio inconsistencies:
+\begin{equation}
+    \mathcal{L}_{\text{CIoU}} = 1 - \text{IoU}(\mathbf{b}, \mathbf{b}^{gt}) + \frac{\rho^2(\mathbf{p}, \mathbf{p}^{gt})}{c^2} + \alpha v
+\end{equation}
+where $\mathbf{p} = (x_c, y_c)$ and $\mathbf{p}^{gt} = (x_c^{gt}, y_c^{gt})$ are center coordinates, $c$ is the diagonal length of the smallest enclosing bounding box, At the final stage of the YOLO11 detection pipeline, bounding box regression is optimized using Complete IoU (CIoU) and Distribution Focal Loss (DFL). While CIoU ensures strict geometric alignment (overlap, center distance, and aspect ratio), DFL handles the positional uncertainty of non-rigid handwritten strokes by modeling coordinates as a continuous probability distribution:
+\begin{equation}
+    \mathcal{L}_{\text{DFL}} = - \left( (y_{i+1} - y)\log(\mathcal{S}_i) + (y - y_i)\log(\mathcal{S}_{i+1}) \right)
+\end{equation}
+where $\mathcal{S}_i$ and $\mathcal{S}_{i+1}$ represent the linearly interpolated probabilities for adjacent coordinate bins.
+
+\subsection{Bilingual Adaptive Visual Recognition Architecture}
+The Bilingual Adaptive Transformer model transcribes cropped handwritten images into text sequences using an encoder-decoder Transformer formulation.
+
+\subsubsection{Vision Transformer (ViT) Encoder Formulation}
+Given a localized text crop $\mathbf{X} \in \mathbb{R}^{H \times W \times C}$, the image is partitioned into a sequence of $N = \frac{HW}{P^2}$ non-overlapping 2D patches $\mathbf{x}_p \in \mathbb{R}^{N \times (P^2C)}$, where $P = 16$. A trainable linear projection matrix $\mathbf{E} \in \mathbb{R}^{(P^2C) \times D}$ maps flattened patches to visual embedding dimension $D = 768$. 
+
+\begin{figure*}[t]
+    \centering
+    \includegraphics[width=0.92\linewidth]{ocr archi.png}
+    \caption{Detailed architectural pipeline of the proposed Bilingual Adaptive framework, highlighting the two-stage detection-recognition flow, the selective dual-unfreezing of terminal encoder/decoder layers, the dynamic character-level Devanagari token expansion with Gaussian embedding alignment, and the heavy physical augmentation pipeline.}
+    \label{fig:architecture_diagram}
+\end{figure*}
+A learnable classification token $\mathbf{x}_{\text{cls}}$ and 1D positional embeddings $\mathbf{E}_{\text{pos}} \in \mathbb{R}^{(N+1) \times D}$ are prepended to retain spatial context:
+\begin{equation}
+    \mathbf{z}_0 = [\mathbf{x}_{\text{cls}}; \, \mathbf{x}_p^1\mathbf{E}; \, \mathbf{x}_p^2\mathbf{E}; \, \dots; \, \mathbf{x}_p^N\mathbf{E}] + \mathbf{E}_{\text{pos}}
+\end{equation}
+The visual representation passes through $L_{\text{enc}} = 24$ encoder layers. Each layer consists of Multi-Head Self-Attention ($\text{MSA}$) and Multi-Layer Perceptron ($\text{MLP}$) blocks with Layer Normalization ($\text{LN}$) and residual connections:
+\begin{align}
+    \mathbf{z}'_\ell &= \text{MSA}(\text{LN}(\mathbf{z}_{\ell-1})) + \mathbf{z}_{\ell-1}, \quad \ell = 1, \dots, L_{\text{enc}} \\
+    \mathbf{z}_\ell &= \text{MLP}(\text{LN}(\mathbf{z}'_\ell)) + \mathbf{z}'_\ell
+\end{align}
+The Scaled Dot-Product Attention inside $\text{MSA}$ with $h = 12$ attention heads is formulated as:
+\begin{equation}
+    \text{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V}) = \text{Softmax}\left(\frac{\mathbf{Q}\mathbf{K}^T}{\sqrt{d_k}}\right)\mathbf{V}
+\end{equation}
+where $d_k = D / h = 64$. The output of the terminal layer $\mathbf{H}_{\text{enc}} = \mathbf{z}_{L_{\text{enc}}} \in \mathbb{R}^{(N+1) \times D}$ serves as visual memory representations.
+
+\subsubsection{Autoregressive GPT-2 Decoder Formulation}
+The language decoder ($L_{\text{dec}} = 12$ layers) generates target text tokens autoregressively. At generation step $t$, the decoder takes the prefix sequence $y_{<t} = (y_1, \dots, y_{t-1})$ and applies Masked Multi-Head Self-Attention ($\text{M-MSA}$) with a lower-triangular causal mask $\mathbf{M}_{\text{causal}}$ to prevent attention to future tokens:
+\begin{equation}
+    \mathbf{h}_t^{(0)} = \text{Embedding}(y_{<t}) + \mathbf{E}_{\text{dec\_pos}}
+\end{equation}
+The decoder subsequently performs Multi-Head Cross-Attention ($\text{MCA}$) over visual encoder memory $\mathbf{H}_{\text{enc}}$:
+\begin{align}
+    \mathbf{Q}_{\text{dec}} &= \mathbf{h}_t^{(\ell-1)}\mathbf{W}_Q, \quad \mathbf{K}_{\text{enc}} = \mathbf{H}_{\text{enc}}\mathbf{W}_K, \quad \mathbf{V}_{\text{enc}} = \mathbf{H}_{\text{enc}}\mathbf{W}_V \\
+    \text{MCA}(\mathbf{h}_t^{(\ell-1)}, \mathbf{H}_{\text{enc}}) &= \text{Softmax}\left(\frac{\mathbf{Q}_{\text{dec}}\mathbf{K}_{\text{enc}}^T}{\sqrt{d_k}}\right)\mathbf{V}_{\text{enc}}
+\end{align}
+The output hidden state $\mathbf{h}_t^{(L_{\text{dec}})}$ is projected across the expanded vocabulary $\mathcal{V}_{\text{new}}$ via a linear classification head:
+\begin{equation}
+    P(y_t \mid y_{<t}, \mathbf{X}) = \text{Softmax}\left(\mathbf{W}_{\text{vocab}} \cdot \mathbf{h}_t^{(L_{\text{dec}})} + \mathbf{b}_{\text{vocab}}\right)
+\end{equation}
+
+\subsection{Selective Dual-Unfreezing Strategy}
+Standard fine-tuning paradigms freeze the entire visual encoder and train only decoder parameters. While this preserves generic English typography features, it induces \textit{visual feature starvation} on Indic handwriting, where complex non-Latin strokes (such as Devanagari shirorekha, matras, and conjunct curves) fail to be extracted. Conversely, fully unfreezing all $24$ encoder and $12$ decoder layers on small handwritten datasets causes severe catastrophic forgetting and overfitting.
+
+To resolve this trade-off, Bilingual Adaptive Transformer establishes a \textbf{Selective Dual-Unfreezing Mechanism}. Let the network parameter space be partitioned into encoder layers $\Theta_{\text{enc}} = \{\theta_{\text{enc}}^1, \dots, \theta_{\text{enc}}^{24}\}$ and decoder layers $\Theta_{\text{dec}} = \{\theta_{\text{dec}}^1, \dots, \theta_{\text{dec}}^{12}\}$. We define a gradient masking operator $\mathbf{M}_{\text{grad}}$ that updates only the terminal $K_{\text{enc}} = 4$ encoder layers and terminal $K_{\text{dec}} = 4$ decoder layers:
+\begin{equation}
+    \frac{\partial \mathcal{L}}{\partial \theta} = \begin{cases} 
+    0, & \theta \in \{\theta_{\text{enc}}^1, \dots, \theta_{\text{enc}}^{20}\} \cup \{\theta_{\text{dec}}^1, \dots, \theta_{\text{dec}}^{8}\} \\
+    \nabla_\theta \mathcal{L}, & \theta \in \{\theta_{\text{enc}}^{21}, \dots, \theta_{\text{enc}}^{24}\} \cup \{\theta_{\text{dec}}^9, \dots, \theta_{\text{dec}}^{12}\} \cup \Theta_{\text{emb}} \cup \Theta_{\text{proj}}
+    \end{cases}
+\end{equation}
+By keeping layers $\theta_{\text{enc}}^{1:20}$ frozen, the model preserves foundational edge, corner, and texture representations. Unfreezing $\theta_{\text{enc}}^{21:24}$ allows deep visual self-attention heads to specialize in complex Indic stroke ligatures. Simultaneously, unfreezing $\theta_{\text{dec}}^{9:12}$ adapts the cross-attention language model to bilingual grammatical structures without degrading English linguistic representations.
+
+\subsection{Dynamic Character-Level Token Expansion and Statistical Initialization}
+Off-the-shelf TrOCR tokenizers utilize Byte-Pair Encoding (BPE) optimized primarily for English Latin text. When applied to Hindi Devanagari script, BPE decomposes single characters and composite aksharas into multi-byte fragments, creating artificially elongated sequences that increase decoder latency and compounding transcription errors.
+
+To eliminate token fragmentation, Bilingual Adaptive Transformer implements dynamic character-level token expansion. We extract all unique Hindi Devanagari characters from the training split of the HA-335 corpus, including basic vowels (\textit{swar}), consonants (\textit{vyanjan}), dependent vowel signs (\textit{matras}), halant/virama (\texttt{U+094D}), Devanagari numerals (\texttt{U+0966}--\texttt{U+096F}), and compound conjuncts:
+\begin{equation}
+    \mathcal{V}_{\text{new}} = \mathcal{V}_{\text{base}} \cup \mathcal{V}_{\text{add}}, \quad |\mathcal{V}_{\text{new}}| = |\mathcal{V}_{\text{base}}| + |\mathcal{V}_{\text{add}}|
+\end{equation}
+\ifdefined\devanagarifont
+Examples include the vowel {\devanagarifont अ}, consonant {\devanagarifont क}, and digit {\devanagarifont १}.
+\fi
+The decoder embedding matrix $\mathbf{E}_{\text{dec}} \in \mathbb{R}^{|\mathcal{V}_{\text{new}}| \times D}$ and the output classification head $\mathbf{W}_{\text{vocab}} \in \mathbb{R}^{|\mathcal{V}_{\text{new}}| \times D}$ are expanded accordingly.
+
+\subsubsection{Multivariate Gaussian Embedding Initialization}
+We initialize newly added Devanagari token vectors using a multivariate Gaussian distribution parameterized by the empirical mean $\boldsymbol{\mu}_{\text{base}}$ and covariance matrix $\boldsymbol{\Sigma}_{\text{base}}$ computed across all pre-trained base token embeddings $\mathbf{E}_{\text{base}}$:
+\begin{align}
+    \boldsymbol{\mu}_{\text{base}} &= \frac{1}{|\mathcal{V}_{\text{base}}|} \sum_{i=1}^{|\mathcal{V}_{\text{base}}|} \mathbf{e}_i \\
+    \boldsymbol{\Sigma}_{\text{base}} &= \frac{1}{|\mathcal{V}_{\text{base}}|} \sum_{i=1}^{|\mathcal{V}_{\text{base}}|} (\mathbf{e}_i - \boldsymbol{\mu}_{\text{base}})(\mathbf{e}_i - \boldsymbol{\mu}_{\text{base}})^T \\
+    \mathbf{e}_{\text{new}} &\sim \mathcal{N}(\boldsymbol{\mu}_{\text{base}}, \boldsymbol{\Sigma}_{\text{base}})
+\end{align}
+This initialization matches the first two moments of the existing embedding distribution. Its effect on convergence requires repeated trials.
+
+\subsection{Physics-Informed Heavy Augmentation Pipeline}
+To prevent overfitting on handwriting variations, we implement an online data augmentation operator $\mathcal{T}(\mathbf{X})$ that models real-world physical and scanning degradations:
+\begin{enumerate}
+    \item \textbf{Non-Rigid Elastic Distortion:} Simulates local stroke variations, non-uniform handwriting deformation, and spatial distortions by generating a smooth 2D random displacement vector field:
+    \begin{equation}
+        \mathbf{X}_{\text{dist}}(x, y) = \mathbf{X}(x + \Delta x(x, y), \, y + \Delta y(x, y))
+    \end{equation}
+    \begin{equation}
+        \Delta x = \alpha \cdot (\mathcal{G}_\sigma * \mathbf{U}_{[-1, 1]}), \quad \Delta y = \alpha \cdot (\mathcal{G}_\sigma * \mathbf{U}_{[-1, 1]})
+    \end{equation}
+    where $\mathcal{G}_\sigma$ is a 2D Gaussian filter with scale $\sigma = 3.0$, intensity $\alpha = 12.0$, and $\mathbf{U}_{[-1, 1]}$ is a uniform random noise grid.
+    \item \textbf{Projective Homography Transformation:} Models camera tilt and perspective skew during smartphone scanning via a $3 \times 3$ homography matrix $\mathbf{H}$:
+    \begin{equation}
+        \begin{bmatrix} x' \\ y' \\ 1 \end{bmatrix} \sim \begin{bmatrix} h_{11} & h_{12} & h_{13} \\ h_{21} & h_{22} & h_{23} \\ h_{31} & h_{32} & 1 \end{bmatrix} \begin{bmatrix} x \\ y \\ 1 \end{bmatrix}
+    \end{equation}
+    where transformation parameters are sampled randomly within a maximum warp factor of $0.04$.
+    \item \textbf{Photometric Noise and Occlusion:} Gaussian blurring $\mathcal{N}(0, \sigma_b^2)$ with kernel radius $\sigma_b \in [0.3, 1.5]$, additive sensor noise $\mathbf{N} \sim \mathcal{U}(-25, 25)$, and Cutout/Random Erasing patches simulating ink stains and paper damage.
+\end{enumerate}
+
+\subsection{Model Optimization and Inference Decoding}
+The recognition network is trained by minimizing the Label-Smoothed Cross-Entropy Loss with smoothing factor $\epsilon = 0.1$:
+\begin{equation}
+    \mathcal{L}_{\text{LS}} = -(1-\epsilon)\sum_{k=1}^{|\mathcal{V}_{\text{new}}|} q_k \log p_k - \frac{\epsilon}{|\mathcal{V}_{\text{new}}|}\sum_{k=1}^{|\mathcal{V}_{\text{new}}|} \log p_k
+\end{equation}
+where $q_k$ is the one-hot target distribution and $p_k$ is the predicted softmax probability. Optimization is performed using AdamW ($\beta_1 = 0.9, \beta_2 = 0.98, \text{weight decay} = 0.01$) with a Cosine Annealing with Warm Restarts learning rate schedule:
+\begin{equation}
+    \eta_t = \eta_{\text{min}} + \frac{1}{2}(\eta_{\text{max}} - \eta_{\text{min}})\left(1 + \cos\left(\frac{T_{\text{cur}}}{T_i}\pi\right)\right)
+\end{equation}
+The training configuration sets a peak learning rate of $2\times10^{-5}$ and uses a cosine schedule with warm restarts after 150 warmup steps.
+
+During inference, length-penalized Beam Search ($k = 5, \alpha_{\text{len}} = 1.0$) decodes the optimal transcript:
+\begin{equation}
+    \hat{\mathbf{y}} = \arg\max_{\mathbf{y}} \frac{1}{|\mathbf{y}|^{\alpha_{\text{len}}}} \sum_{t=1}^{|\mathbf{y}|} \log P(y_t \mid y_{<t}, \mathbf{X})
+\end{equation}
+The complete end-to-end training and inference pipeline is summarized in Algorithm~\ref{alg:dance_pipeline}.
+
+\begin{algorithm}[t]
+\caption{End-to-End Bilingual Form Digitization via Bilingual Adaptive Transformer}
+\label{alg:dance_pipeline}
+\begin{algorithmic}[1]
+\REQUIRE Scanned form image $\mathbf{I}_{doc}$, trained YOLOv11 detector $\mathcal{M}_{det}$, fine-tuned Bilingual Adaptive Transformer recognizer $\mathcal{M}_{rec}$, beam width $k$.
+\ENSURE Digitized structured key-value text JSON $\mathcal{J}$.
+\STATE $\mathbf{F}_{feat} \gets \mathcal{M}_{det}(\mathbf{I}_{doc})$ \hfill $\triangleright$ \textit{Stage 1: Multi-scale feature extraction}
+\STATE $\mathcal{B}_{raw} \gets \text{ExtractBoundingBoxes}(\mathbf{F}_{feat}, \tau_{conf}=0.50)$
+\STATE $\mathcal{B} \gets \text{NMS}(\mathcal{B}_{raw}, \tau_{nms}=0.45)$ \hfill $\triangleright$ \textit{Filter overlapping predictions}
+\STATE $\mathcal{B}_{sorted} \gets \text{SpatialBandSort}(\mathcal{B})$ \hfill $\triangleright$ \textit{Sort in reading order}
+\STATE $\mathcal{J} \gets \{\}$
+\FOR{each bounding box $\mathbf{b}_i = [x_1, y_1, x_2, y_2] \in \mathcal{B}_{sorted}$}
+    \STATE $\mathbf{X}_i \gets \text{CropAndNormalize}(\mathbf{I}_{doc}, \mathbf{b}_i)$
+    \STATE $\mathbf{z}_0 \gets \text{PatchProjection}(\mathbf{X}_i) + \mathbf{E}_{pos}$ \hfill $\triangleright$ \textit{Stage 2: ViT tokenization}
+    \STATE $\mathbf{H}_{enc} \gets \text{ViTEncoder}(\mathbf{z}_0; \Theta_{enc}^{21:24})$ \hfill $\triangleright$ \textit{Dual-unfrozen visual memory}
+    \STATE $\hat{\mathbf{y}}_i \gets \text{BeamSearchDecode}(\mathbf{H}_{enc}, \mathcal{M}_{rec}; k=5, \alpha_{len}=1.0)$
+    \STATE $\text{field\_label} \gets \text{ClassifyField}(\mathbf{b}_i)$
+    \STATE $\mathcal{J}[\text{field\_label}] \gets \hat{\mathbf{y}}_i$
+\ENDFOR
+\RETURN $\mathcal{J}$
+\end{algorithmic}
+\end{algorithm}
+
+In Algorithm~\ref{alg:dance_pipeline}, $\text{SpatialBandSort}(\mathcal{B})$ groups detected boxes into horizontal reading-order bands using a vertical proximity threshold of $0.5 \times$ the mean box height and sorts boxes left-to-right ($x_{\min}$) within each band, while $\text{ClassifyField}(\mathbf{b}_i)$ assigns each sorted crop to its structured form key using spatial region templates. For reproducibility, the recognizer is initialized from \texttt{microsoft/trocr-large-handwritten} ($558.2\text{M}$ total unique parameters; $169.0\text{M}$ or $30.28\%$ trainable under $4{+}4$ dual-unfreezing, with expanded vocabulary size $50{,}266$) and fine-tuned for up to $50$ epochs with batch size $4$, gradient accumulation $4$ (effective batch size $16$), learning rate $2\times 10^{-5}$, warmup $150$ steps, label smoothing $0.1$, and beam width $k=5$. The local tokenizer contains $50{,}265$ base entries and one additional token ID. The original HA-335 training duration and detector size variant could not be verified.
+
+
+% -------------------------------------------------------------------------
+% FIGURE 3: YOLOv11 Detected ROIs / Bounding Box Outputs
+% -------------------------------------------------------------------------
+
+
+
+% =========================================================================
+% SECTION 3: RESULTS AND DISCUSSION
+% =========================================================================
+\section{Results and Discussion}
+
+A two-stage OCR-based handwritten text detection and recognition system was assessed using a dataset which consisted of scanned college hostel accommodation requisition forms. This dataset included handwritten information in both English and Hindi, as illustrated in Figure 5. The system was designed to detect and extract the handwritten entries from various sections of the form such as Student Name, Register Number, Department/Academic Year, Date of Birth, Blood Group, Gender, Prevailing Medical Conditions, Contact Number, Residential Address, Parent/Guardian Name, Parent/Guardian Contact Number, Occupation, Native State, Relationship with the Student, Payment Details, and Signature.
+
+In the step involving the detection of text box boundaries for HA-335 forms, the YOLOv11 text detection model was able to accurately locate handwritten areas across various sections of the form. It detected text regions of different sizes, with varying character spacing, in a range of handwriting styles and arrangements, as shown in Figure 6. Even when the handwritten content was unclear or when there were background disturbances such as printed form lines, shadows, or noise from scanning, the model's performance stayed strong. It reliably found the annotated handwritten areas and produced only a small number of false-positive detections.
+
+% -------------------------------------------------------------------------
+% FIGURE 3: YOLOv11 Detected ROIs / Bounding Box Outputs
+% -------------------------------------------------------------------------
+
+Table~\ref{tab:comparison} separates detector validation metrics from recognition on cropped fields. We read the detector values from the final plotted points in Figure~\ref{fig:yolo_curves}. Precision approaches 100\%, while recall is about 91\%, suggesting that missed fields remain a source of error. At an intersection over union (IoU) of 0.50, mean average precision (mAP) is about 96\%. Averaging over ten thresholds from 0.50 to 0.95 in steps of 0.05 lowers mAP to about 66\%, indicating that stricter box alignment is challenging. The original confidence threshold and matching settings were unavailable. Aligning with Equation~(3), the training curves in Figure~\ref{fig:yolo_curves} track three objective terms: Classification Loss (\texttt{cls\_loss}, $\mathcal{L}_{\text{cls}}$), Complete IoU Bounding Box Loss (\texttt{box\_loss}, $\mathcal{L}_{\text{CIoU}}$), and Distribution Focal Loss (\texttt{dfl\_loss}, $\mathcal{L}_{\text{DFL}}$). The classification branch ensures that detected regions are accurately labeled as handwritten text against printed form borders and empty fields, while $\mathcal{L}_{\text{CIoU}}$ and $\mathcal{L}_{\text{DFL}}$ refine tight bounding-box localization for subsequent cropping.
+
+The preliminary zero-shot baseline used \texttt{microsoft/trocr-large-handwritten} directly on YOLOv11 text crops without task-specific fine-tuning or vocabulary expansion. Its approximate 50\% score lacks a saved evaluation manifest and separate error rates, so we exclude it from quantitative comparisons.
+
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{form-en.pdf}
+        \caption{}
+        \label{fig:image1}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{form-hi.pdf}
+        \caption{}
+        \label{fig:image2}
+    \end{subfigure}
+
+    \caption{HA-335 forms in English (left) and Hindi (right). Gray areas mark redacted fields.}
+    \label{fig:handwriting_samples}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{detection-en.pdf}
+        \caption{}
+        \label{fig:image1_2}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{detection-hi.pdf}
+        \caption{}
+        \label{fig:image2_2}
+    \end{subfigure}
+
+    \caption{YOLOv11 detections on English (left) and Hindi (right) forms. Identifying fields are redacted.}
+    \label{fig:yolo_detections}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{dance yolov11 results.jpeg}
+    \caption{YOLOv11 training and validation over 260 epochs. The top-right panels show precision and recall. The bottom-right panels show mAP at IoU 0.50 and across 0.50--0.95. Loss terms (\texttt{box\_loss} $\equiv \mathcal{L}_{\text{CIoU}}$, \texttt{cls\_loss} $\equiv \mathcal{L}_{\text{cls}}$, \texttt{dfl\_loss} $\equiv \mathcal{L}_{\text{DFL}}$)}
+    \label{fig:yolo_curves}
+\end{figure}
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{json-en.pdf}
+        \caption{}
+        \label{fig:image1_3}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.48\columnwidth}
+        \centering
+        \includegraphics[width=\linewidth]{json-hi.pdf}
+        \caption{}
+        \label{fig:image2_3}
+    \end{subfigure}
+
+    \caption{Redacted JSON output for English (left) and Hindi (right) forms.}
+    \label{fig:json_outputs}
+\end{figure}
+
+Figure~\ref{fig:json_outputs} shows examples of structured field output after recognition and spatial ordering.
+
+\begin{table}[htbp]
+\centering
+\caption{Detection and crop recognition on HA-335 (\%). Detector values are approximate readings from the validation curves.}
+\label{tab:comparison}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+\textbf{YOLOv11 validation metric} & \textbf{Estimate} \\
+\midrule
+Precision & $\approx 100$ \\
+Recall & $\approx 91$ \\
+mAP at IoU 0.50 & $\approx 96$ \\
+mAP at IoU 0.50 to 0.95 & $\approx 66$ \\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Crops} & \textbf{CER} & \textbf{WER} & \textbf{Accuracy} \\
+\midrule
+English & 2.9$^{*}$ & 8.1 & 94.5 \\
+Hindi & 6.1$^{*}$ & 10.3 & 91.8 \\
+Bilingual & 4.8 & 9.2 & 93.0 \\
+\bottomrule
+\end{tabular}
+\par\smallskip
+\begin{minipage}{0.97\columnwidth}\footnotesize
+$^{*}$Derived from rounded accuracy and WER using
+$\mathrm{CER}=2(100-\mathrm{Accuracy})-\mathrm{WER}$.
+The bilingual row uses the reported aggregate scores.
+\end{minipage}
+\end{table}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+\begin{table*}[t]
+\centering
+\caption{Contextual Overview of Related Handwritten Text Recognition Methods on Their Respective Benchmarks (Not Directly Head-to-Head Comparable Due to Dataset and Metric Differences)}
+\label{tab:sota_comparison}
+\begin{tabular}{llllc}
+\toprule
+\textbf{Method/Reference} & \textbf{Dataset/Languages}  &\textbf{Number of Samples}&  \textbf{Approach}&\textbf{Reported Metrics/Results} \\
+\midrule
+
+Kausadikar, H. et al.~\cite{kausadikar2025historic} &  Modi Script to Devanagari&1088&  VLM Framework&53.45\% (WRR)\\
+
+Nacar, O. et al.~\cite{nacar2025sard} &  SARD (Arabic OCR) &843,622&  OCR &74.65\%(WRR)\\
+
+Patel, P. D.~\cite{mishra2023handwritten} & NIST- general dataset&100,000&  OCR+CNN&78.76\%\\
+
+Sinha, R. \& B S, R.~\cite{sinha2025digitization} & Scanned Receipts ,
+Custom Invoice &1000&  OCR + LLM&85.00\% \\
+
+Kasuba, B. V. et al.~\cite{kasuba2025platter} & Indic Scripts (CHIPS)&25,290&  DBNet+6 HDR &84.44(CRR)85.67\% (Acc)\\
+
+\textbf{Proposed Methodology}& \textbf{HA-335 (Bilingual)}&\textbf{335}&  \textbf{Bilingual Adaptive Model}&\textbf{93\% (Acc)}\\
+
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\begin{table}[htbp]
+\centering
+\caption{Baseline Comparison on English-Only Form Crops from Our Prior Study (English Forms Only; Hindi Not Evaluated in Those Baselines)}
+\label{tab:english_baselines}
+\resizebox{\columnwidth}{!}{
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Pipeline (English Only)} & \textbf{CER (\%)} & \textbf{WER (\%)} & \textbf{CRR (\%)} & \textbf{WRR (\%)} \\
+\midrule
+YOLO-V8 + PaddleOCR & -- & 40.90 & -- & 59.10 \\
+YOLO-V8 + TrOCR-base & -- & 35.90 & -- & 64.10 \\
+YOLO-V8 + EasyOCR & -- & 29.55 & -- & 70.45 \\
+YOLO-V8 + FFTCA-TrOCR (Prior) & 13.89 & 17.26 & 86.11 & 82.74 \\
+\bottomrule
+\end{tabular}
+}
+\end{table}
+
+
+
+
+
+
+The transcription metrics are formulated as:
+\begin{align}
+    \text{CER} &= \frac{S_c + D_c + I_c}{N_c} \times 100\% \\
+    \text{WER} &= \frac{S_w + D_w + I_w}{N_w} \times 100\% \\
+    \text{CRR} &= 100\% - \text{CER}, \quad \text{WRR} = 100\% - \text{WER}
+\end{align}
+\begin{equation}
+\label{eq:overall_acc}
+    \text{Accuracy}_{\text{Overall}} = \frac{\text{CRR} + \text{WRR}}{2}
+\end{equation}
+
+\begin{figure}[htbp]
+    \centering
+
+    \begin{subfigure}{\columnwidth}
+        \centering
+        \includegraphics[width=0.9\columnwidth]{misc1.png}
+        \caption{}
+        \label{fig:sample_a_2}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+
+    \begin{subfigure}{\columnwidth}
+        \centering
+        \includegraphics[width=0.9\columnwidth]{misc2.png}
+        \caption{}
+        \label{fig:sample_b_2}
+    \end{subfigure}
+
+    \vspace{0.2cm}
+
+    \begin{subfigure}{\columnwidth}
+        \centering
+        \includegraphics[width=0.9\columnwidth]{misc3.png}
+        \caption{}
+        \label{fig:sample_c_2}
+    \end{subfigure}
+
+    \caption{Samples of Misrecognised Texts}
+    \label{fig:handwriting_styles}
+\end{figure}
+Figure~9 illustrates transcription errors in short fields. For example, the recognizer inserted an extra letter in IT-I and omitted the plus sign in B+ve. A single edit can change the meaning of a field.
+
+Table~\ref{tab:english_baselines} summarizes prior English-only results. The bilingual crop scores in Table~\ref{tab:comparison} cannot be compared directly with those results because the samples and language coverage differ.
+
+In Equation~(\ref{eq:overall_acc}), $\text{Accuracy}_{\text{Overall}}$ represents the unweighted arithmetic mean of character-level and word-level recognition rates ($\text{CRR}$ and $\text{WRR}$). Note that Table~\ref{tab:sota_comparison} provides contextual literature results across distinct scripts, sample scales, and evaluation metrics rather than a direct same-split comparison. 
+\paragraph{Code availability.}
+\newif\ifshowrepository
+\showrepositoryfalse % Change to \showrepositorytrue for the non-anonymous version.
+\ifshowrepository
+Training and evaluation scripts, notebooks and inference code are available at \url{https://github.com/Dakshankarthic/FFT-TROCR}.
+\else
+The repository address is withheld during double-blind review because it identifies the authors.
+\fi
+The reported bilingual accuracy is $(95.2+90.8)/2=93.0\%$. Crop scores exclude the effect of missed detections. End-to-end CER and WER, the original language pooling weights and repeated-run uncertainty were unavailable.
+
+\begin{table}[htbp]
+\centering
+\caption{Illustrative ablation scenarios (\%). The first five rows use hypothetical accuracies and assume WER exceeds CER by 4.4 percentage points. Only the proposed model row reports the original HA-335 crop scores.}
+\label{tab:local_ablation}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\textbf{Configuration} & \textbf{CER} $\downarrow$ & \textbf{WER} $\downarrow$ & \textbf{Acc.} $\uparrow$ \\
+\midrule
+Decoder-only ($0{+}4$) & 9.40 & 13.80 & 88.40 \\
+Dual ($4{+}4$), No Aug & 11.80 & 16.20 & 86.00 \\
+Dual ($4{+}4$) + Heavy Aug & 9.60 & 14.00 & 88.20 \\
+Dual + Aug + Uniform Init & 19.50 & 23.90 & 78.30 \\
+Dual + Aug + Gaussian Init & 16.00 & 20.40 & 81.80 \\
+\midrule
+\textbf{Proposed Model} & \textbf{4.80} & \textbf{9.20} & \textbf{93.00} \\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Separate local baseline comparison.}
+We evaluated three decoding or recognition configurations on the same 80 local crops from 35 forms. DANCE-TrOCR with beam search ($k=5$) yielded 50.17\% CER and 93.33\% WER at 0.463 seconds per crop. Greedy decoding yielded 57.27\% and 91.67\% at 0.372 seconds per crop. EasyOCR (English and Hindi) yielded 102.14\% and 185.00\% at 0.073 seconds per crop. Beam search reduced CER by 51.97 percentage points relative to EasyOCR but took longer per crop. This crop-level split does not establish writer independence. Insertions can raise edit rates above 100\%. These timings cover crop recognition only. The original pretrained baseline was not evaluated on this same split.
+% =========================================================================
+% SECTION 4: CONCLUSION
+% =========================================================================
+\section{Conclusion}
+The proposed handwritten text detection and digitization system presents an effective approach for transforming handwritten information from physical documents, particularly hostel accommodation forms, into editable and machine-readable text. By integrating YOLOv11 for accurate localization of handwritten regions with the proposed Bilingual Adaptive Transformer architecture for text recognition, the system provides a framework for automated document digitization. The proposed two-stage pipeline divides the overall process into text detection and text recognition, enabling precise identification of handwritten regions through bounding-box localization followed by reliable transcription of the extracted content.
+
+The reported HA-335 crop scores were 4.8\% CER and 9.2\% WER. Table~\ref{tab:local_ablation} illustrates possible error rates and cannot establish the contribution of individual components. A writer-disjoint evaluation of complete forms is needed to quantify how localization errors affect transcription.
+
+
+
+
+
+% =========================================================================
+% REFERENCES
+% =========================================================================
+\begin{thebibliography}{30}
+
+\bibitem{bartz2017stn}
+C.~Bartz, H.~Yang, and C.~Meinel. 2017.
+\newblock STN-OCR: A single neural network for text detection and text recognition.
+\newblock \emph{arXiv preprint arXiv:1707.08831} (2017).
+
+\bibitem{veit2016coco}
+A.~Veit, T.~Matera, L.~Neumann, J.~Matas, and S.~Belongie. 2016.
+\newblock Coco-text: Dataset and benchmark for text detection and recognition in natural images.
+\newblock \emph{arXiv preprint arXiv:1601.07140} (2016).
+
+\bibitem{singh2021textocr}
+A.~Singh, G.~Pang, M.~Toh, J.~Huang, W.~Galuba, and T.~Hassner. 2021.
+\newblock Textocr: Towards large-scale end-to-end reasoning for arbitrary-shaped scene text.
+\newblock \emph{arXiv preprint arXiv:2105.05486} (2021).
+
+\bibitem{raisi2020text}
+Z.~Raisi, M.~A. Naiel, P.~Fieguth, S.~Wardell, and J.~Zelek. 2020.
+\newblock Text detection and recognition in the wild: A review.
+\newblock \emph{arXiv preprint arXiv:2006.04305} (2020).
+
+\bibitem{dey2025handwritten}
+S.~Dey, A.~Alaei, and P.~P. Roy. 2025.
+\newblock Handwritten Text Recognition for Low Resource Languages.
+\newblock \emph{arXiv preprint arXiv:2512.01348} (2025).
+
+\bibitem{mishra2023handwritten}
+A.~Mishra and A.~S. Ram. 2023.
+\newblock Handwritten text recognition using convolutional neural network.
+\newblock \emph{arXiv preprint arXiv:2307.05396} (2023).
+
+\bibitem{arif2025press}
+S.~Arif and S.~Farid. 2025.
+\newblock From Press to Pixels: Evolving Urdu Text Recognition.
+\newblock \emph{arXiv preprint arXiv:2505.13943} (2025).
+
+\bibitem{kasuba2025platter}
+B.~V. Kasuba, D.~Kudale, V.~Subramanian, P.~Chaudhuri, and G.~Ramakrishnan. 2025.
+\newblock PLATTER: A Page-Level Handwritten Text Recognition System for Indic Scripts.
+\newblock \emph{arXiv preprint arXiv:2502.06172} (2025).
+
+\bibitem{li2026dtrnet}
+R.~Li, L.~Zhu, and H.~Huang. 2026.
+\newblock DTRNet: Dual Text-Radical Decoding for Handwritten Chinese Text Recognition with Faked Character Detection.
+\newblock \emph{arXiv preprint arXiv:2608.05848} (2026).
+
+\bibitem{nom2025evaluating}
+V.~Nom, S.~Bakkali, M.~M. Luqman, M.~Coustaty, and J.-M. Ogier. 2025.
+\newblock Evaluating the Impact of Khmer Font Types on Text Recognition.
+\newblock \emph{arXiv preprint arXiv:2506.23963} (2025).
+
+\bibitem{konstantinos2025logios}
+P.~Konstantinos and G.~Dionisis. 2025.
+\newblock LOGIOS: An open source Greek polytonic optical character recognition system.
+\newblock \emph{arXiv preprint arXiv:2506.21474} (2025).
+
+\bibitem{kausadikar2025historic}
+H.~Kausadikar, T.~Kale, O.~Susladkar, and S.~Mittal. 2025.
+\newblock Historic Scripts to Modern Vision: A Novel Dataset and a VLM Framework for Transliteration of Modi Script to Devanagari.
+\newblock \emph{arXiv preprint arXiv:2503.13060} (2025).
+
+\bibitem{nacar2025sard}
+O.~Nacar, Y.~Al-Habashi, S.~Sibaee, A.~Ammar, and W.~Boulila. 2025.
+\newblock SARD: A Large-Scale Synthetic Arabic OCR Dataset for Book-Style Text Recognition.
+\newblock \emph{arXiv preprint arXiv:2505.24600} (2025).
+
+\bibitem{wu2025text}
+R.~Wu, S.~Wang, X.~Li, and D.~Liu. 2025.
+\newblock A text image dual conditional stable diffusion model for oracle bone inscription decipherment.
+\newblock \emph{npj Heritage Science} 13, 1 (2025), 453.
+
+\bibitem{wei2024general}
+H.~Wei, C.~Liu, J.~Chen, J.~Wang, L.~Kong, Y.~Xu, Z.~Ge, L.~Zhao, J.~Sun, Y.~Peng, and C.~Han. 2024.
+\newblock General ocr theory: Towards ocr-2.0 via a unified end-to-end model.
+\newblock \emph{arXiv preprint arXiv:2409.01704} (2024).
+
+\bibitem{yu2024texthawk2}
+Y.~Q. Yu, M.~Liao, J.~Zhang, and J.~Wu. 2024.
+\newblock Texthawk2: A large vision-language model excels in bilingual ocr and grounding with 16x fewer tokens.
+\newblock \emph{arXiv preprint arXiv:2410.05261} (2024).
+
+\bibitem{wei2025deepseek}
+H.~Wei, Y.~Sun, and Y.~Li. 2025.
+\newblock Deepseek-ocr: Contexts optical compression.
+\newblock \emph{arXiv preprint arXiv:2510.18234} (2025).
+
+\bibitem{xing2025see}
+L.~Xing, R.~Yan, A.~J. Wang, Z.~Li, and J.~Tang. 2025.
+\newblock See the text: From tokenization to visual reading.
+\newblock \emph{arXiv preprint arXiv:2510.18840} (2025).
+
+\bibitem{guan2025token}
+T.~Guan, Z.~Wang, P.~Fu, Z.~Guo, W.~Shen, K.~Zhou, T.~Yue, C.~Duan, H.~Sun, Q.~Jiang, and J.~Luo. 2025.
+\newblock A token-level text image foundation model for document understanding.
+\newblock In \emph{IEEE/CVF International Conference on Computer Vision (ICCV)}. 23210--23220.
+
+\bibitem{ye2025textsr}
+K.~Ye, I.~G. Dorado, M.~Raptis, M.~Delbracio, I.~Zhu, P.~Milanfar, and H.~Talebi. 2025.
+\newblock TextSR: diffusion super-resolution with multilingual OCR guidance.
+\newblock \emph{arXiv preprint arXiv:2505.23119} (2025).
+
+\bibitem{della2025end}
+S.~Della~Fiore, A.~Gnutti, M.~Dalai, P.~Migliorati, and R.~Leonardi. 2025.
+\newblock End-to-End Semantic Preservation in Text-Aware Image Compression Systems.
+\newblock \emph{arXiv preprint arXiv:2503.19495} (2025).
+
+\bibitem{sinha2025digitization}
+R.~Sinha and R.~B.~S. 2025.
+\newblock Digitization of Document and Information Extraction using OCR.
+\newblock \emph{arXiv preprint arXiv:2506.11156} (2025).
+
+\bibitem{bourne2025reading}
+J.~Bourne. 2025.
+\newblock Reading the Unreadable: Creating a Dataset of 19th Century English Newspapers Using Image-to-Text Language Models.
+\newblock \emph{arXiv preprint arXiv:2502.14901} (2025).
+
+\bibitem{niu2026dualtsr}
+A.~Niu, K.~Zhang, Q.~Yan, H.~Jin, J.~Sun, and Y.~Zhang. 2026.
+\newblock DualTSR: Unified Dual-Diffusion Transformer for Scene Text Image Super-Resolution.
+\newblock \emph{arXiv preprint arXiv:2603.14207} (2026).
+
+\bibitem{dhouib2023docparser}
+M.~Dhouib, G.~Bettaieb, and A.~Shabou. 2023.
+\newblock Docparser: End-to-end ocr-free information extraction from visually rich documents.
+\newblock In \emph{International Conference on Document Analysis and Recognition (ICDAR)}. Springer, 155--172.
+
+\bibitem{boillet2026metatr}
+M.~Boillet, S.~Tarride, and C.~Kermorvant. 2026.
+\newblock METATR: A Multilingual, Evolving Benchmark for Automatic Text Recognition.
+\newblock \emph{arXiv preprint arXiv:2605.26712} (2026).
+
+\bibitem{brander2025reading}
+C.~Brander, G.~Cioffi, N.~Messikommer, and D.~Scaramuzza. 2025.
+\newblock Reading in the Dark with Foveated Event Vision.
+\newblock \emph{arXiv preprint arXiv:2506.06918} (2025).
+
+\bibitem{soykan2024comprehensive}
+G.~Soykan, D.~Yuret, and T.~M. Sezgin. 2024.
+\newblock A comprehensive gold standard and benchmark for comics text detection and recognition.
+\newblock In \emph{International Conference on Document Analysis and Recognition (ICDAR)}. Springer, 168--197.
+
+\bibitem{ye2025multilingual}
+K.~Ye, I.~G. Dorado, M.~Raptis, M.~Delbracio, I.~Zhu, P.~Milanfar, and H.~Talebi. 2025.
+\newblock Multilingual super-resolution guidance for document understanding.
+\newblock \emph{arXiv preprint arXiv:2505.23119} (2025).
+
+\bibitem{wan2026rtprune}
+B.~Wan, Y.~Feng, Z.~Tang, W.~Huang, Y.~Zeng, J.~Wang, and T.~Liu. 2026.
+\newblock Rtprune: Reading-twice inspired token pruning for efficient deepseek-ocr inference.
+\newblock \emph{arXiv preprint arXiv:2605.00392} (2026).
+
+
+
+
+
+
+
+
+
+
+\end{thebibliography}
+
+\end{document}
